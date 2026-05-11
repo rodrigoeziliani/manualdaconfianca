@@ -1,0 +1,2984 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Manual da Confiança Íntima Masculina — Dr. Rodrigo Eziliani</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Montserrat:wght@300;400;600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --gold:#C9A84C;
+  --gold-light:#E8C97A;
+  --gold-dark:#A07830;
+  --dark:#0A0A0A;
+  --dark2:#111111;
+  --dark3:#1A1A1A;
+  --dark4:#222222;
+  --text:#E8E8E8;
+  --text-muted:#A0A0A0;
+  --text-dark:#1a1a1a;
+  --white:#FFFFFF;
+  --cream:#F8F4EE;
+  --cream2:#F0EAE0;
+  --blue-med:#1a3a5c;
+  --green-med:#1a4a2e;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Open Sans',sans-serif;
+  background:var(--cream);
+  color:var(--text-dark);
+  line-height:1.8;
+  overflow-x:hidden;
+}
+
+/* ── CAPA ── */
+.cover{
+  min-height:100vh;
+  background:linear-gradient(160deg,#0a0a0a 0%,#111111 50%,#1a1200 100%);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:60px 30px;
+  position:relative;overflow:hidden;
+}
+
+.cover::before{
+  content:'';position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  width:900px;height:900px;
+  background:radial-gradient(circle,rgba(201,168,76,0.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+.cover-badge{
+  display:inline-block;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  padding:6px 20px;border-radius:30px;
+  font-family:'Montserrat',sans-serif;
+  font-size:0.7rem;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:40px;
+  background:rgba(201,168,76,0.08);
+}
+
+.cover-line{
+  width:1px;height:80px;
+  background:linear-gradient(to bottom,transparent,var(--gold),transparent);
+  margin:0 auto 40px;
+}
+
+.cover h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,6vw,5rem);
+  font-weight:900;color:#fff;
+  line-height:1.1;
+  max-width:800px;margin:0 auto 24px;
+  letter-spacing:-1px;
+}
+
+.cover h1 em{
+  font-style:italic;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.cover-subtitle{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(0.9rem,2vw,1.15rem);
+  color:var(--text-muted);
+  max-width:560px;margin:0 auto 60px;
+  font-weight:300;letter-spacing:1px;
+  line-height:1.7;
+}
+
+.cover-author-block{
+  display:flex;flex-direction:column;
+  align-items:center;gap:20px;
+  margin-bottom:60px;
+}
+
+.cover-author-photo{
+  width:120px;height:120px;
+  border-radius:50%;
+  border:3px solid var(--gold);
+  overflow:hidden;
+  box-shadow:0 0 40px rgba(201,168,76,0.3);
+}
+
+.cover-author-photo img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:top;
+}
+
+.cover-author-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;color:#fff;font-weight:700;
+}
+
+.cover-author-crm{
+  font-family:'Montserrat',sans-serif;
+  font-size:0.72rem;color:var(--gold);
+  letter-spacing:2px;text-transform:uppercase;
+  margin-top:4px;
+}
+
+.cover-seals{
+  display:flex;gap:24px;flex-wrap:wrap;justify-content:center;
+  margin-top:20px;
+}
+
+.cover-seal{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-family:'Montserrat',sans-serif;font-size:0.65rem;
+  color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;
+}
+
+.cover-seal .seal-icon{
+  width:50px;height:50px;
+  border-radius:50%;
+  border:1px solid rgba(201,168,76,0.3);
+  background:rgba(201,168,76,0.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+}
+
+.scroll-hint{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--text-muted);font-size:0.72rem;
+  font-family:'Montserrat',sans-serif;letter-spacing:2px;
+  text-transform:uppercase;animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateX(-50%) translateY(0)}
+  50%{transform:translateX(-50%) translateY(8px)}
+}
+
+.scroll-arrow{
+  width:24px;height:24px;
+  border-right:2px solid var(--gold);
+  border-bottom:2px solid var(--gold);
+  transform:rotate(45deg);
+}
+
+/* ── PÁGINAS DO LIVRO ── */
+.page{
+  max-width:860px;margin:0 auto;
+  padding:80px 60px;
+  background:#fff;
+  box-shadow:0 4px 40px rgba(0,0,0,0.08);
+  position:relative;
+  border-left:4px solid var(--gold);
+}
+
+.page+.page{
+  margin-top:4px;
+  border-top:1px solid rgba(201,168,76,0.2);
+}
+
+/* Número de página */
+.page-num{
+  position:absolute;bottom:30px;right:40px;
+  font-family:'Montserrat',sans-serif;
+  font-size:0.7rem;color:var(--text-muted);
+  letter-spacing:2px;
+}
+
+/* ── SEPARADOR ENTRE MÓDULOS ── */
+.module-divider{
+  background:linear-gradient(160deg,#0a0a0a,#1a1200);
+  max-width:860px;margin:0 auto;
+  padding:60px 60px;
+  display:flex;align-items:center;gap:40px;
+  border-left:4px solid var(--gold);
+}
+
+.module-number{
+  font-family:'Playfair Display',serif;
+  font-size:6rem;font-weight:900;
+  color:rgba(201,168,76,0.15);
+  line-height:1;flex-shrink:0;
+  letter-spacing:-4px;
+}
+
+.module-title-block{}
+.module-label{
+  font-family:'Montserrat',sans-serif;
+  font-size:0.65rem;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;
+}
+
+.module-title-block h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem,4vw,2.8rem);
+  font-weight:700;color:#fff;
+  line-height:1.2;
+}
+
+.module-title-block p{
+  color:var(--text-muted);
+  font-size:0.95rem;margin-top:12px;
+  font-style:italic;
+}
+
+/* ── TIPOGRAFIA DO LIVRO ── */
+.chapter-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.4rem,3vw,2.2rem);
+  font-weight:700;color:var(--blue-med);
+  margin-bottom:8px;line-height:1.2;
+}
+
+.chapter-subtitle{
+  font-family:'Montserrat',sans-serif;
+  font-size:0.75rem;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:24px;
+}
+
+.section-divider-line{
+  width:60px;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  border-radius:2px;margin-bottom:30px;
+}
+
+.body-text{
+  font-size:1rem;color:#2a2a2a;
+  line-height:1.9;margin-bottom:20px;
+}
+
+.body-text strong{color:var(--blue-med);}
+
+.lead-text{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;color:var(--blue-med);
+  line-height:1.8;margin-bottom:28px;
+  font-style:italic;
+  padding-left:20px;
+  border-left:3px solid var(--gold);
+}
+
+/* ── CALLOUT DR. RODRIGO ── */
+.dr-callout{
+  background:linear-gradient(135deg,#0a0a0a,#1a1200);
+  border-radius:12px;
+  padding:30px 36px;
+  margin:36px 0;
+  position:relative;
+  border:1px solid rgba(201,168,76,0.2);
+  overflow:hidden;
+}
+
+.dr-callout::before{
+  content:'"';
+  position:absolute;top:-10px;left:20px;
+  font-family:'Playfair Display',serif;
+  font-size:8rem;color:rgba(201,168,76,0.1);
+  line-height:1;pointer-events:none;
+}
+
+.dr-callout-label{
+  font-family:'Montserrat',sans-serif;
+  font-size:0.65rem;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+}
+
+.dr-callout p{
+  color:#e8e8e8;font-size:0.95rem;
+  line-height:1.8;font-style:italic;
+  position:relative;z-index:1;
+}
+
+.dr-callout-author{
+  margin-top:16px;
+  font-family:'Montserrat',sans-serif;
+  font-size:0.75rem;color:var(--gold);
+  font-weight:600;letter-spacing:1px;
+  position:relative;z-index:1;
+}
+
+/* ── CITAÇÃO CIENTÍFICA ── */
+.sci-quote{
+  background:var(--cream2);
+  border-left:4px solid var(--blue-med);
+  padding:20px 28px;
+  border-radius:0 8px 8px 0;
+  margin:28px 0;
+}
+
+.sci-quote p{
+  font-size:0.9rem;color:var(--blue-med);
+  line-height:1.7;font-style:italic;
+}
+
+.sci-quote cite{
+  display:block;margin-top:8px;
+  font-size:0.75rem;color:var(--text-muted);
+  font-style:normal;font-weight:600;
+}
+
+/* ── INFOGRÁFICO / DIAGRAMA SVG ── */
+.diagram-box{
+  background:linear-gradient(135deg,#f8f4ee,#f0eae0);
+  border:1px solid rgba(201,168,76,0.3);
+  border-radius:12px;
+  padding:36px;margin:36px 0;
+  text-align:center;
+}
+
+.diagram-title{
+  font-family:'Montserrat',sans-serif;
+  font-size:0.7rem;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:24px;
+}
+
+/* ── CHECKLIST ── */
+.checklist{
+  list-style:none;margin:24px 0;
+}
+
+.checklist li{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:12px 0;
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  font-size:0.95rem;color:#2a2a2a;line-height:1.6;
+}
+
+.checklist li:last-child{border-bottom:none;}
+
+.checklist li::before{
+  content:'✓';
+  flex-shrink:0;
+  width:24px;height:24px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.7rem;font-weight:700;color:#000;
+  margin-top:2px;
+}
+
+/* ── TIMELINE ── */
+.timeline{margin:30px 0;}
+
+.timeline-item{
+  display:flex;gap:20px;
+  padding-bottom:28px;
+  position:relative;
+}
+
+.timeline-item::before{
+  content:'';
+  position:absolute;left:19px;top:44px;
+  width:2px;height:calc(100% - 20px);
+  background:linear-gradient(to bottom,var(--gold),transparent);
+}
+
+.timeline-item:last-child::before{display:none;}
+
+.timeline-dot{
+  flex-shrink:0;
+  width:40px;height:40px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Montserrat',sans-serif;
+  font-size:0.75rem;font-weight:800;color:#000;
+  box-shadow:0 4px 16px rgba(201,168,76,0.3);
+}
+
+.timeline-content h4{
+  font-family:'Montserrat',sans-serif;
+  font-size:0.95rem;font-weight:700;
+  color:var(--blue-med);margin-bottom:6px;
+}
+
+.timeline-content p{
+  font-size:0.9rem;color:#555;line-height:1.7;
+}
+
+/* ── TABELA COMPARATIVA ── */
+.comparison-table{
+  width:100%;border-collapse:collapse;
+  margin:28px 0;font-size:0.9rem;
+}
+
+.comparison-table th{
+  background:linear-gradient(135deg,#0a0a0a,#1a1200);
+  color:var(--gold);
+  font-family:'Montserrat',sans-serif;
+  font-weight:700;font-size:0.75rem;
+  letter-spacing:1px;text-transform:uppercase;
+  padding:14px 18px;text-align:left;
+}
+
+.comparison-table td{
+  padding:14px 18px;
+  border-bottom:1px solid rgba(0,0,0,0.08);
+  color:#2a2a2a;line-height:1.6;
+  vertical-align:top;
+}
+
+.comparison-table tr:nth-child(even) td{
+  background:var(--cream2);
+}
+
+.comparison-table tr:hover td{
+  background:rgba(201,168,76,0.05);
+}
+
+/* ── ALERTA / WARNING BOX ── */
+.alert-box{
+  background:#fff8f0;
+  border:1px solid #e8a020;
+  border-left:5px solid #e8a020;
+  border-radius:0 8px 8px 0;
+  padding:20px 24px;margin:28px 0;
+  display:flex;gap:16px;align-items:flex-start;
+}
+
+.alert-icon{font-size:1.6rem;flex-shrink:0;margin-top:2px;}
+
+.alert-box h4{
+  font-family:'Montserrat',sans-serif;
+  font-size:0.85rem;font-weight:700;
+  color:#b06010;margin-bottom:6px;
+}
+
+.alert-box p{font-size:0.9rem;color:#5a3a10;line-height:1.6;}
+
+/* ── SUCCESS BOX ── */
+.success-box{
+  background:#f0fff4;
+  border:1px solid #2d8a50;
+  border-left:5px solid #2d8a50;
+  border-radius:0 8px 8px 0;
+  padding:20px 24px;margin:28px 0;
+  display:flex;gap:16px;align-items:flex-start;
+}
+
+.success-box h4{
+  font-family:'Montserrat',sans-serif;
+  font-size:0.85rem;font-weight:700;
+  color:#1a5a30;margin-bottom:6px;
+}
+
+.success-box p{font-size:0.9rem;color:#1a4a28;line-height:1.6;}
+
+/* ── STAT CARDS ── */
+.stat-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:16px;margin:28px 0;
+}
+
+.stat-card{
+  background:linear-gradient(135deg,#0a0a0a,#1a1200);
+  border:1px solid rgba(201,168,76,0.2);
+  border-radius:10px;padding:24px 16px;
+  text-align:center;
+}
+
+.stat-number{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;font-weight:900;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;line-height:1;
+}
+
+.stat-label{
+  font-family:'Montserrat',sans-serif;
+  font-size:0.7rem;font-weight:600;
+  color:var(--text-muted);letter-spacing:1px;
+  text-transform:uppercase;margin-top:8px;
+  line-height:1.4;
+}
+
+/* ── FOTO DO AUTOR INTERNA ── */
+.author-internal{
+  float:right;
+  width:220px;
+  margin:0 0 24px 36px;
+  position:relative;
+}
+
+.author-internal img{
+  width:100%;border-radius:12px;
+  border:3px solid var(--gold);
+  display:block;
+  box-shadow:0 20px 60px rgba(0,0,0,0.15);
+}
+
+.author-internal-caption{
+  text-align:center;margin-top:10px;
+  font-family:'Montserrat',sans-serif;
+  font-size:0.68rem;color:var(--text-muted);
+  letter-spacing:1px;line-height:1.5;
+}
+
+/* ── SUMÁRIO ── */
+.toc{max-width:860px;margin:0 auto;}
+
+.toc-header{
+  background:linear-gradient(160deg,#0a0a0a,#1a1200);
+  padding:50px 60px 40px;
+  border-left:4px solid var(--gold);
+}
+
+.toc-header h2{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;color:#fff;font-weight:700;
+  margin-bottom:8px;
+}
+
+.toc-header p{
+  color:var(--text-muted);font-size:0.9rem;
+}
+
+.toc-body{
+  background:#fff;
+  padding:40px 60px;
+  border-left:4px solid var(--gold);
+}
+
+.toc-item{
+  display:flex;align-items:baseline;
+  gap:12px;padding:14px 0;
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  cursor:pointer;transition:color 0.2s;
+  text-decoration:none;
+  color:inherit;
+}
+
+.toc-item:hover .toc-item-title{color:var(--gold-dark);}
+.toc-item:last-child{border-bottom:none;}
+
+.toc-module-label{
+  font-family:'Montserrat',sans-serif;
+  font-size:0.65rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);min-width:70px;flex-shrink:0;
+}
+
+.toc-item-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.05rem;font-weight:700;
+  color:var(--blue-med);flex:1;
+  transition:color 0.2s;
+}
+
+.toc-item-sub{
+  font-size:0.8rem;color:var(--text-muted);
+  font-style:italic;
+}
+
+.toc-dots{
+  flex:1;height:1px;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,0.2) 0,rgba(0,0,0,0.2) 4px,transparent 4px,transparent 8px);
+  margin:0 8px;
+  min-width:20px;
+}
+
+/* ── AVISO LEGAL ── */
+.legal-page{
+  max-width:860px;margin:0 auto;
+  background:var(--cream2);
+  padding:50px 60px;
+  border-left:4px solid rgba(201,168,76,0.4);
+}
+
+.legal-page h3{
+  font-family:'Montserrat',sans-serif;
+  font-size:0.75rem;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--text-muted);margin-bottom:16px;
+}
+
+.legal-page p{
+  font-size:0.85rem;color:#666;
+  line-height:1.8;margin-bottom:12px;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .page,.module-divider,.toc-header,.toc-body,.legal-page{padding-left:24px;padding-right:24px;}
+  .module-number{font-size:3.5rem;}
+  .author-internal{float:none;width:100%;margin:0 0 24px 0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     CAPA
+══════════════════════════════════════ -->
+<section class="cover" id="capa">
+  <div class="cover-badge">Guia Médico Exclusivo · Edição Premium 2025</div>
+
+  <div class="cover-line"></div>
+
+  <h1>
+    Manual da
+
+    <em>Confiança Íntima</em>
+
+    Masculina
+  </h1>
+
+  
+    O protocolo médico completo para reconstruir a autoconfiança, a estética íntima
+    e a presença masculina — com base científica e sem achismos.
+  
+
+
+
+  <div class="cover-author-block">
+    <div class="cover-author-photo">
+      <img src="IMG_723248.jpg" alt="Dr. Rodrigo Eziliani"
+           onerror="this.src='IMG_99874.jpeg'"/>
+    </div>
+    <div>
+      <div class="cover-author-name">Dr. Rodrigo M. Eziliani</div>
+      <div class="cover-author-crm">CRM 112761/SP · RQE 90783 · 23 anos de medicina</div>
+    </div>
+  </div>
+
+  <div class="cover-seals">
+    <div class="cover-seal">
+      <div class="seal-icon">🩺</div>
+      Base Médica Científica
+    </div>
+    <div class="cover-seal">
+      <div class="seal-icon">🔬</div>
+      Literatura Dermatológica
+    </div>
+    <div class="cover-seal">
+      <div class="seal-icon">🛡</div>
+      8 Módulos + 3 Bônus
+    </div>
+    <div class="cover-seal">
+      <div class="seal-icon">⭐</div>
+      Edição Premium
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-arrow"></div>
+    Começar a leitura
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     AVISO LEGAL
+══════════════════════════════════════ -->
+<div class="legal-page">
+  <h3>Aviso Legal e Ética Médica</h3>
+  
+    Este guia tem caráter estritamente educativo e informativo. O conteúdo baseia-se
+    na literatura médica atual e na experiência clínica do autor. A leitura deste material
+    não substitui, em hipótese alguma, a consulta médica presencial, o diagnóstico
+    profissional ou o tratamento especializado.
+  
+
+
+  
+    Todo procedimento médico invasivo deve ser precedido de exames e avaliação individual.
+    O autor não se responsabiliza pelo uso indevido das informações aqui contidas.
+    A medicina é uma ciência em constante evolução e este material reflete o estado da arte
+    disponível até a data de publicação.
+  
+
+
+  
+    <strong>Dr. Rodrigo M. Eziliani · CRM 112761/SP · RQE 90783</strong>
+
+    Ortopedia · Harmonização Íntima Masculina · Medicina do Trabalho · Geriatria · Dermatologia
+  
+
+
+</div>
+
+<!-- ══════════════════════════════════════
+     SOBRE O AUTOR
+══════════════════════════════════════ -->
+<div class="page">
+  <div class="author-internal">
+    <img src="IMG_723248.jpeg" alt="Dr. Rodrigo Eziliani"
+         onerror="this.src='IMG_99874.jpeg'"/>
+    <div class="author-internal-caption">
+      Dr. Rodrigo M. Eziliani
+
+      CRM 112761/SP · RQE 90783
+    </div>
+  </div>
+
+  <div class="chapter-subtitle">Sobre o Autor</div>
+  <h2 class="chapter-title">Dr. Rodrigo M. Eziliani</h2>
+  <div class="section-divider-line"></div>
+
+  
+    "Ao longo de 23 anos, vi centenas de homens carregando uma insegurança que
+    a internet não soube responder com seriedade. Este guia nasceu dessas conversas."
+  
+
+
+
+  
+    Com mais de duas décadas dedicadas à medicina, o Dr. Rodrigo M. Eziliani
+    construiu uma trajetória que une o rigor técnico da ortopedia à sensibilidade
+    da medicina estética avançada. Graduado e especialista em <strong>Ortopedia e Traumatologia</strong>,
+    atua como Staff da Residência Médica em Ortopedia no Guarujá-SP, onde contribui
+    ativamente para a formação da próxima geração de especialistas.
+  
+
+
+
+  
+    Sua formação multidisciplinar — que inclui pós-graduações em <strong>Medicina do Trabalho,
+    Medicina Legal, Geriatria e Dermatologia</strong> — oferece uma visão integral do ser humano
+    que vai muito além do corpo físico. Foi essa perspectiva que o conduziu naturalmente
+    ao campo da <strong>Harmonização Íntima Masculina Avançada</strong>: uma especialidade que exige
+    não apenas precisão técnica e conhecimento anatômico profundo, mas também escuta
+    genuína, empatia e compreensão da psicologia masculina.
+  
+
+
+
+  
+    A decisão de escrever este guia nasceu de uma observação clínica recorrente: homens
+    competentes, bem-sucedidos e respeitados chegavam ao consultório carregando, em silêncio,
+    uma insegurança que afetava cada aspecto de suas vidas. Homens que haviam consumido
+    conteúdo fragmentado, contraditório e muitas vezes perigoso na internet — e que mereciam
+    informação médica de qualidade, em linguagem humana.
+  
+
+
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-number">23+</div>
+      <div class="stat-label">Anos de Prática Médica</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">2.000+</div>
+      <div class="stat-label">Pacientes Atendidos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">6</div>
+      <div class="stat-label">Especialidades Médicas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">8</div>
+      <div class="stat-label">Módulos de Conteúdo</div>
+    </div>
+  </div>
+
+  <div class="page-num">ii</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SUMÁRIO
+══════════════════════════════════════ -->
+<div class="toc">
+  <div class="toc-header">
+    <h2>Sumário</h2>
+    8 módulos + 3 bônus práticos para uma decisão consciente e segura
+
+
+  </div>
+  <div class="toc-body">
+    <div class="toc-item">
+      <span class="toc-module-label">Módulo 01</span>
+      <span class="toc-item-title">O Despertar</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Por que estética íntima não é frescura</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-module-label">Módulo 02</span>
+      <span class="toc-item-title">Autoestima e Performance</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">A neurociência da autoimagem masculina</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-module-label">Módulo 03</span>
+      <span class="toc-item-title">Seu Corpo por Dentro</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Anatomia íntima masculina e envelhecimento</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-module-label">Módulo 04</span>
+      <span class="toc-item-title">Ácido Hialurônico</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Como o preenchimento realmente funciona</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-module-label">Módulo 05</span>
+      <span class="toc-item-title">Bioestimuladores de Colágeno</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">O futuro da firmeza e do vigor</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-module-label">Módulo 06</span>
+      <span class="toc-item-title">Segurança Máxima</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Como não cair em mãos erradas</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-module-label">Módulo 07</span>
+      <span class="toc-item-title">Recuperação Alpha</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">O que fazer nos primeiros dias</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-module-label">Módulo 08</span>
+      <span class="toc-item-title">Manutenção e Longevidade</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Como prolongar o resultado e cuidar da pele</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-module-label">Bônus 01</span>
+      <span class="toc-item-title">Esse procedimento é para mim?</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Checklist de autoavaliação</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-module-label">Bônus 02</span>
+      <span class="toc-item-title">Como escolher o médico certo</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Checklist de segurança</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-module-label">Bônus 03</span>
+      <span class="toc-item-title">As perguntas certas para a consulta</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Guia completo de consulta médica</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MÓDULO 01 — DIVISOR
+══════════════════════════════════════ -->
+<div class="module-divider" id="modulo01">
+  <div class="module-number">01</div>
+  <div class="module-title-block">
+    <div class="module-label">Primeiro Módulo</div>
+    <h2>O Despertar</h2>
+    Por que estética íntima não é frescura — e sim uma estratégia de confiança
+
+
+  </div>
+</div>
+
+<!-- ── MÓDULO 01 — PÁGINA 1 ── -->
+<div class="page">
+  <div class="chapter-subtitle">Módulo 01 · O Despertar</div>
+  <h2 class="chapter-title">O fim da era da aceitação passiva</h2>
+  <div class="section-divider-line"></div>
+
+  
+    Durante séculos, ao homem cabia apenas aceitar o que a genética, o tempo e
+    o destino lhe reservavam. Essa era acabou.
+  
+
+
+
+  
+    A masculinidade foi historicamente construída sob o alicerce do silêncio e da
+    resiliência estoica. Demonstrar insatisfação com a própria imagem — especialmente
+    em áreas ligadas à intimidade — era considerado sinal de fraqueza. O fardo era
+    carregado no mais absoluto isolamento, sem nomear, sem buscar solução.
+  
+
+
+
+  
+    Mas estamos vivendo o auge de uma revolução comportamental irreversível. O homem
+    moderno, inserido em uma cultura de <strong>alta performance e otimização constante</strong>,
+    parou de aceitar a insatisfação como sentença definitiva. O mesmo homem que rastreia
+    seus marcadores de testosterona, otimiza seu sono, cuida da alimentação com critério
+    e investe em terapia passou a olhar com seriedade para todos os elementos da sua
+    estética — inclusive aqueles que nunca se falava abertamente.
+  
+
+
+
+  <div class="sci-quote">
+    
+      "Body image dissatisfaction in men is significantly associated with lower self-esteem,
+      increased social anxiety, and reduced quality of life across professional and interpersonal
+      domains. The evidence suggests that aesthetic concerns in the genital region represent
+      a clinically relevant subset of male body image disorders."
+    
+
+
+    <cite>Veale D. et al. — Journal of Sexual Medicine, 2015 · NCBI/PubMed</cite>
+  </div>
+
+  
+    A ciência confirma o que a clínica observa há décadas: a insatisfação com a aparência
+    íntima não é um detalhe cosmético. É um dado de saúde mental que impacta a qualidade
+    de vida de forma mensurável e objetiva.
+  
+
+
+
+  <div class="diagram-box">
+    <div class="diagram-title">O Ciclo da Insegurança Íntima — Diagrama Clínico</div>
+    <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#C9A84C"/>
+        </marker>
+      </defs>
+
+      <!-- Nodes -->
+      <rect x="270" y="10" width="160" height="50" rx="8" fill="#1a3a5c"/>
+      <text x="350" y="31" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="10" font-weight="700">INSATISFAÇÃO</text>
+      <text x="350" y="47" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="9">com estética íntima</text>
+
+      <rect x="500" y="120" width="160" height="50" rx="8" fill="#1a3a5c"/>
+      <text x="580" y="141" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="10" font-weight="700">ESQUIVA</text>
+      <text x="580" y="157" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="9">situações íntimas</text>
+
+      <rect x="380" y="240" width="160" height="50" rx="8" fill="#4a1a1a"/>
+      <text x="460" y="261" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="10" font-weight="700">ISOLAMENTO</text>
+      <text x="460" y="277" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="9">e reforço da crença</text>
+
+      <rect x="40" y="240" width="160" height="50" rx="8" fill="#4a1a1a"/>
+      <text x="120" y="261" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="10" font-weight="700">QUEDA DE</text>
+      <text x="120" y="277" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="9">autoconfiança global</text>
+
+      <rect x="40" y="120" width="160" height="50" rx="8" fill="#1a3a5c"/>
+      <text x="120" y="141" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="10" font-weight="700">ANSIEDADE</text>
+      <text x="120" y="157" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="9">de performance</text>
+
+      <!-- Arrows -->
+      <path d="M430,60 Q520,60 520,120" stroke="#C9A84C" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+      <path d="M580,170 Q580,240 540,240" stroke="#C9A84C" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+      <path d="M380,265 Q240,265 200,265" stroke="#C9A84C" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+      <path d="M120,240 Q120,180 120,170" stroke="#C9A84C" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+      <path d="M200,140 Q270,100 270,60" stroke="#C9A84C" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+      <!-- Center label -->
+      <circle cx="350" cy="165" r="45" fill="none" stroke="rgba(201,168,76,0.3)" stroke-dasharray="4"/>
+      <text x="350" y="160" text-anchor="middle" fill="#C9A84C" font-family="Playfair Display" font-size="11" font-style="italic">ciclo</text>
+      <text x="350" y="176" text-anchor="middle" fill="#C9A84C" font-family="Playfair Display" font-size="11" font-style="italic">perpétuo</text>
+    </svg>
+    
+      Diagrama baseado em: Veale D. et al. (2015) e Tylka & Wood-Barcalow (2015) — Body Image Journal
+    
+
+
+  </div>
+
+  <div class="page-num">1</div>
+</div>
+
+<!-- ── MÓDULO 01 — PÁGINA 2 ── -->
+<div class="page">
+  <div class="chapter-subtitle">Módulo 01 · O Despertar</div>
+  <h2 class="chapter-title">Do "capricho" à estratégia de confiança</h2>
+  <div class="section-divider-line"></div>
+
+  
+    Houve um tempo em que qualquer cuidado masculino além do básico era rotulado
+    como vaidade exagerada ou frescura. Esse paradigma não resistiu à ciência.
+    Estudos publicados em periódicos como o <em>Journal of Psychosomatic Research</em>
+    e o <em>British Journal of Dermatology</em> demonstram que a autoimagem corporal
+    masculina impacta diretamente indicadores objetivos de saúde mental, qualidade
+    de vida, desempenho profissional e relações interpessoais.
+  
+
+
+
+  
+    Na prática clínica, o que vemos não são homens "vaidosos demais" — são homens
+    buscando <strong>congruência</strong>. Quem cuida da alimentação, treina, investe em carreira,
+    psicoterapia, roupas e postura naturalmente passa a olhar com seriedade para todos
+    os elementos da sua estética. A região íntima, por muito tempo o único território
+    deixado de lado, passou a fazer parte dessa equação.
+  
+
+
+
+  <div class="sci-quote">
+    
+      "Men who report dissatisfaction with penile appearance show significantly higher
+      scores on measures of social anxiety and avoidance behaviors. Crucially, objective
+      penile measurements in these men fall within normal ranges, suggesting the primacy
+      of perception over anatomy."
+    
+
+
+    <cite>Lever J. et al. — Urology, 2006 · NCBI/PubMed</cite>
+  </div>
+
+  
+    A conclusão é cirúrgica: o problema raramente está na anatomia. Está na
+    <strong>percepção da anatomia</strong>. E a percepção é modificável — seja por trabalho
+    psicológico, seja por intervenção estética quando clinicamente indicada, seja
+    pela combinação estratégica das duas abordagens.
+  
+
+
+
+  <div class="dr-callout">
+    <div class="dr-callout-label">Perspectiva Clínica · Dr. Rodrigo Eziliani</div>
+    
+      "Informação de qualidade não existe para convencer você a fazer um procedimento.
+      Existe para garantir que, se você decidir fazer, seja por convicção — nunca por
+      impulso ou pressão externa. O homem que chega ao consultório com clareza sobre
+      o que quer e por quê obtém resultados incomparavelmente superiores àquele que
+      chega movido apenas pela ansiedade."
+    
+
+
+    <div class="dr-callout-author">— Dr. Rodrigo M. Eziliani · CRM 112761/SP</div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--blue-med);margin:28px 0 16px;">
+    A insatisfação agora é opcional
+  </h3>
+
+  
+    A transição do "aceitar o que se tem" para o "otimizar o que se pode" só foi
+    possível porque a medicina estética evoluiu de forma extraordinária nas últimas
+    duas décadas. Hoje dispomos de <strong>materiais biocompatíveis de última geração</strong>,
+    técnicas minimamente invasivas com perfil de segurança robusto e protocolos
+    respaldados por séries de casos e estudos clínicos que oferecem previsibilidade
+    e segurança sem precedentes.
+  
+
+
+
+  
+    Essa busca por otimização não é sobre atingir um padrão irreal propagado pela mídia.
+    É sobre atingir <em>a melhor versão possível da sua própria anatomia</em> — devolver
+    aquilo que o tempo foi gradualmente subtraindo, e que a biotecnologia moderna
+    sabe como restaurar com naturalidade e precisão.
+  
+
+
+
+  <div class="success-box">
+    <div class="seal-icon" style="font-size:1.6rem;flex-shrink:0;margin-top:2px;">✅</div>
+    <div>
+      <h4>O objetivo da harmonização íntima</h4>
+      
+        Não é criar uma caricatura nem atingir um padrão artificial. É remover um ponto
+        de ruído persistente para que a sua essência — sua confiança, sua presença, sua
+        performance — possa se expressar sem bloqueios. É sobre entrar em qualquer
+        ambiente e sentir que seu corpo está à altura da vida que você construiu.
+      
+
+
+    </div>
+  </div>
+
+  <div class="page-num">2</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MÓDULO 02 — DIVISOR
+══════════════════════════════════════ -->
+<div class="module-divider" id="modulo02">
+  <div class="module-number">02</div>
+  <div class="module-title-block">
+    <div class="module-label">Segundo Módulo</div>
+    <h2>Autoestima e Performance</h2>
+    A neurociência por trás da autoimagem masculina e o efeito cascata na vida real
+
+
+  </div>
+</div>
+
+<!-- ── MÓDULO 02 — PÁGINA 1 ── -->
+<div class="page">
+  <div class="chapter-subtitle">Módulo 02 · Autoestima e Performance</div>
+  <h2 class="chapter-title">A neurociência da autoimagem</h2>
+  <div class="section-divider-line"></div>
+
+  
+    A relação entre o que você vê no espelho e como seu cérebro organiza sua postura
+    de liderança é muito mais profunda do que parece. Não é apenas "se gostar mais" —
+    é literalmente mudar a forma como seu sistema nervoso interpreta ameaça, segurança
+    e hierarquia social.
+  
+
+
+
+  
+    O <strong>sistema límbico</strong> — estrutura cerebral responsável por emoções, memória emocional
+    e comportamentos sociais — é alimentado continuamente por sinais da autoimagem corporal.
+    Quando há uma área que causa incômodo constante, especialmente na esfera íntima, cria-se
+    o que os neurocientistas chamam de <strong>"ruído de fundo cognitivo"</strong>: uma micro-insegurança
+    que consome energia psíquica todos os dias, mesmo que de forma subconsciente.
+  
+
+
+
+  <div class="sci-quote">
+    
+      "Negative body image activates the same neural circuits associated with threat response,
+      including the amygdala and anterior cingulate cortex. Chronic activation of these pathways
+      in response to body image concerns is associated with elevated cortisol, impaired executive
+      function, and reduced capacity for social engagement."
+    
+
+
+    <cite>Tiggemann M. — Body Image: An International Journal of Research, 2011</cite>
+  </div>
+
+  
+    Esse ruído se manifesta como hiperautocrítica, comparação constante, medo de julgamento
+    e necessidade de compensar em outras áreas. Mesmo que você não verbalize isso conscientemente,
+    parte significativa de sua capacidade cognitiva está sendo direcionada para "defender"
+    aquele ponto frágil — recursos que poderiam estar sendo usados para liderar, criar e conectar.
+  
+
+
+
+  <div class="diagram-box">
+    <div class="diagram-title">Neurobiologia da Autoimagem — Da Percepção ao Comportamento</div>
+    <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+      <defs>
+        <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#1a3a5c"/>
+        </marker>
+      </defs>
+
+      <!-- Step 1 -->
+      <rect x="10" y="100" width="110" height="60" rx="8" fill="#1a3a5c"/>
+      <text x="65" y="125" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="9" font-weight="700">PERCEPÇÃO</text>
+      <text x="65" y="141" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">estética íntima</text>
+
+      <path d="M120,130 L150,130" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+      <!-- Step 2 -->
+      <rect x="150" y="100" width="110" height="60" rx="8" fill="#1a4a2e"/>
+      <text x="205" y="125" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="9" font-weight="700">AMÍGDALA</text>
+      <text x="205" y="141" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">avaliação de ameaça</text>
+
+      <path d="M260,130 L290,130" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+      <!-- Step 3 -->
+      <rect x="290" y="100" width="120" height="60" rx="8" fill="#4a1a1a"/>
+      <text x="350" y="125" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="9" font-weight="700">CORTISOL</text>
+      <text x="350" y="141" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">resposta ao estresse</text>
+
+      <path d="M410,130 L440,130" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+      <!-- Step 4 -->
+      <rect x="440" y="100" width="120" height="60" rx="8" fill="#4a1a1a"/>
+      <text x="500" y="125" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="9" font-weight="700">ESQUIVA</text>
+      <text x="500" y="141" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">comportamento social</text>
+
+      <path d="M560,130 L590,130" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+      <!-- Step 5 -->
+      <rect x="590" y="100" width="100" height="60" rx="8" fill="#4a1a1a"/>
+      <text x="640" y="125" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="9" font-weight="700">PERDA DE</text>
+      <text x="640" y="141" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">oportunidades</text>
+
+      <!-- Labels above -->
+      <text x="65" y="90" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="8">01</text>
+      <text x="205" y="90" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="8">02</text>
+      <text x="350" y="90" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="8">03</text>
+      <text x="500" y="90" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="8">04</text>
+      <text x="640" y="90" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="8">05</text>
+
+      <!-- Bottom label -->
+      <text x="350" y="215" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="9" font-style="italic">
+        Fonte: adaptado de Tiggemann (2011) e Grabe et al. (2008) — Body Image Journal
+      </text>
+    </svg>
+  </div>
+
+  <div class="dr-callout">
+    <div class="dr-callout-label">Perspectiva Clínica · Dr. Rodrigo Eziliani</div>
+    
+      "A mente não diferencia a confiança estética da confiança profissional. Tudo é
+      processado como 'capacidade de enfrentar o mundo'. Quando você resolve um ponto
+      crítico da autoimagem, não apenas se sente melhor — você literalmente libera
+      recursos cognitivos que estavam sendo consumidos pela defesa desse ponto frágil.
+      Isso tem impacto mensurável na performance, na presença social e nos relacionamentos."
+    
+
+
+    <div class="dr-callout-author">— Dr. Rodrigo M. Eziliani · CRM 112761/SP</div>
+  </div>
+
+  <div class="page-num">3</div>
+</div>
+
+<!-- ── MÓDULO 02 — PÁGINA 2 ── -->
+<div class="page">
+  <div class="chapter-subtitle">Módulo 02 · Autoestima e Performance</div>
+  <h2 class="chapter-title">O Efeito Derrame: da intimidade para a carreira</h2>
+  <div class="section-divider-line"></div>
+
+  
+    É um erro conceitual acreditar que a insegurança íntima fica confinada ao quarto.
+    A psicologia moderna documenta extensivamente o <strong>"efeito spillover"</strong> —
+    ou Efeito Derrame: estados emocionais negativos de uma área da vida transbordam
+    inevitavelmente para as demais, mesmo sem que o indivíduo perceba conscientemente.
+  
+
+
+
+  
+    A insegurança com a estética íntima pode aparecer como hesitação durante uma
+    negociação importante, como postura física menos expansiva em apresentações,
+    como retração em ambientes sociais, como dificuldade de manter contato visual
+    em situações de liderança. Não é consciente na maioria das vezes — mas está
+    lá, minando sua presença de forma silenciosa e constante.
+  
+
+
+
+  <div class="sci-quote">
+    
+      "Spillover effects of sexual self-esteem on occupational functioning are well documented
+      in the literature. Men reporting higher satisfaction with genital self-image demonstrate
+      significantly higher scores on measures of assertiveness, risk-taking behavior, and
+      leadership confidence — independent of objective physical parameters."
+    
+
+
+    <cite>Herbenick D. et al. — International Journal of Sexual Health, 2013</cite>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--blue-med);margin:28px 0 16px;">
+    Quando o problema não é só o corpo
+  </h3>
+
+  
+    A medicina séria reconhece que nem toda insatisfação estética se resolve com
+    preenchimento. Em alguns homens, o desconforto é desproporcional à realidade
+    observada — o que caracteriza distorção da imagem corporal, e nos casos mais
+    intensos, <strong>Transtorno Dismórfico Corporal (TDC)</strong>, condição descrita pelo
+    DSM-5 e com critérios diagnósticos bem estabelecidos.
+  
+
+
+
+  <div class="alert-box">
+    <div class="alert-icon">⚠️</div>
+    <div>
+      <h4>Sinal de Alerta Clínico — Dismorfia Corporal</h4>
+      
+        Se após um procedimento bem executado você sente que "não está bom", "poderia ser mais",
+        "nunca é suficiente" — o problema pode não estar na anatomia. Nesses casos, um médico
+        <!-- ══════════════════════════════════════
+     MÓDULO 03 — DIVISOR
+══════════════════════════════════════ -->
+<div class="module-divider" id="modulo03">
+  <div class="module-number">03</div>
+  <div class="module-title-block">
+    <div class="module-label">Terceiro Módulo</div>
+    <h2>Seu Corpo por Dentro</h2>
+    <p>Entendendo a anatomia íntima masculina com precisão científica</p>
+  </div>
+</div>
+
+<!-- ── MÓDULO 03 — PÁGINA 1 ── -->
+<div class="page">
+  <div class="chapter-subtitle">Módulo 03 · Seu Corpo por Dentro</div>
+  <h2 class="chapter-title">A arquitetura da região íntima masculina</h2>
+  <div class="section-divider-line"></div>
+
+  <p class="lead-text">
+    Para entender como a ciência pode otimizar a estética masculina, é preciso primeiro
+    compreender a engenharia por trás do corpo. A região íntima não é apenas pele —
+    é uma rede complexa de fáscias, tecidos eréteis, vasos sanguíneos, nervos e camadas
+    dérmicas, todas trabalhando em conjunto com precisão extraordinária.
+  </p>
+
+  <p class="body-text">
+    Diferente da pele do rosto, a região genital masculina possui <strong>mobilidade extrema</strong>.
+    Ela precisa se adaptar a variações de volume, temperatura, postura e movimento ao
+    longo do dia. Isso exige que qualquer intervenção — especialmente a injeção de
+    preenchedores — seja realizada com precisão absoluta nas camadas corretas,
+    por um profissional com domínio anatômico profundo.
+  </p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Anatomia das Camadas — Região Íntima Masculina</div>
+    <svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+      <defs>
+        <marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#C9A84C"/>
+        </marker>
+      </defs>
+
+      <!-- Layers - stacked rectangles representing tissue layers -->
+      <!-- Epiderme -->
+      <rect x="100" y="30" width="500" height="40" rx="4" fill="#e8d5b0"/>
+      <text x="350" y="56" text-anchor="middle" fill="#5a3a10" font-family="Montserrat" font-size="11" font-weight="700">EPIDERME</text>
+
+      <!-- Derme -->
+      <rect x="100" y="74" width="500" height="50" rx="4" fill="#d4b896"/>
+      <text x="350" y="104" text-anchor="middle" fill="#3a2010" font-family="Montserrat" font-size="11" font-weight="700">DERME · Colágeno e Elastina</text>
+
+      <!-- Túnica Dartos -->
+      <rect x="100" y="128" width="500" height="45" rx="4" fill="#1a3a5c" opacity="0.8"/>
+      <text x="350" y="156" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="11" font-weight="700">TÚNICA DARTOS E FÁSCIA SUPERFICIAL</text>
+
+      <!-- Fáscia de Buck -->
+      <rect x="100" y="177" width="500" height="45" rx="4" fill="#1a3a5c"/>
+      <text x="350" y="205" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="11" font-weight="700">FÁSCIA DE BUCK · Feixes Neurovasculares</text>
+
+      <!-- Túnica Albugínea -->
+      <rect x="100" y="226" width="500" height="45" rx="4" fill="#0a1a2c"/>
+      <text x="350" y="254" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="11" font-weight="700">TÚNICA ALBUGÍNEA · Corpos Cavernosos</text>
+
+      <!-- Corpos cavernosos -->
+      <rect x="100" y="275" width="240" height="70" rx="4" fill="#0a0a1a"/>
+      <text x="220" y="305" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="10" font-weight="700">CORPO CAVERNOSO</text>
+      <text x="220" y="322" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="9">Direito</text>
+
+      <rect x="360" y="275" width="240" height="70" rx="4" fill="#0a0a1a"/>
+      <text x="480" y="305" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="10" font-weight="700">CORPO CAVERNOSO</text>
+      <text x="480" y="322" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="9">Esquerdo</text>
+
+      <!-- Arrows with labels on right -->
+      <path d="M610,50 L660,50" stroke="#C9A84C" stroke-width="1" marker-end="url(#arr3)"/>
+      <text x="665" y="54" fill="#888" font-family="Montserrat" font-size="9">Zona tópica</text>
+
+      <path d="M610,100 L660,100" stroke="#C9A84C" stroke-width="1" marker-end="url(#arr3)"/>
+      <text x="665" y="104" fill="#888" font-family="Montserrat" font-size="9">Zona AH / Bioestim.</text>
+
+      <path d="M610,150 L660,150" stroke="#C9A84C" stroke-width="1" marker-end="url(#arr3)"/>
+      <text x="665" y="154" fill="#888" font-family="Montserrat" font-size="9">Zona injetável</text>
+
+      <path d="M610,200 L660,200" stroke="#C9A84C" stroke-width="1" marker-end="url(#arr3)"/>
+      <text x="665" y="204" fill="#888" font-family="Montserrat" font-size="9">⚠ Zona crítica</text>
+
+      <text x="350" y="365" text-anchor="middle" fill="#aaa" font-family="Montserrat" font-size="8" font-style="italic">
+        Diagrama esquemático baseado em: Gray's Anatomy, 41ª ed. · Modificado para fins educativos
+      </text>
+    </svg>
+  </div>
+
+  <p class="body-text">
+    Do ponto de vista anatômico, quatro estruturas são fundamentais para compreender
+    tanto a fisiologia da região quanto os mecanismos de ação dos procedimentos modernos.
+  </p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot">01</div>
+      <div class="timeline-content">
+        <h4>Túnica Albugínea</h4>
+        <p>Cápsula fibrosa resistente que envolve os corpos cavernosos, responsável pela
+        rigidez mecânica da ereção. Composta por fibras de colágeno tipo I em arranjo
+        helicoidal, permite expansão controlada e retorno elástico.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">02</div>
+      <div class="timeline-content">
+        <h4>Fáscia de Buck</h4>
+        <p>Fáscia profunda que envolve os corpos cavernosos e o corpo esponjoso,
+        protegendo os feixes neurovasculares dorsais — artéria, veia e nervo dorsal do
+        pênis. É a fronteira que separa os planos seguros dos planos de risco em
+        qualquer procedimento injetável.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">03</div>
+      <div class="timeline-content">
+        <h4>Túnica Dartos e Fáscia Superficial</h4>
+        <p>Camadas mais superficiais, compostas por fibras musculares lisas e tecido
+        conjuntivo frouxo, responsáveis pela mobilidade, contração e aparência externa
+        em resposta a temperatura e estimulação. São as camadas-alvo dos procedimentos
+        de harmonização com ácido hialurônico.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">04</div>
+      <div class="timeline-content">
+        <h4>Derme e Tecido Subcutâneo</h4>
+        <p>A derme contém a maior concentração de colágeno e elastina da região. É aqui
+        que os bioestimuladores atuam com maior eficiência, recrutando fibroblastos
+        para síntese de novas fibras estruturais. A perda progressiva dessas fibras com
+        a idade é o principal mecanismo do esvaziamento tecidual.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dr-callout">
+    <div class="dr-callout-label">Perspectiva Clínica · Dr. Rodrigo Eziliani</div>
+    <p>
+      "Na ortopedia, tratamos a estrutura para recuperar a função. Na estética íntima,
+      tratamos a estrutura para recuperar a confiança. O princípio é exatamente o mesmo:
+      anatomia em primeiro lugar. Um médico que não domina cada plano tecidual dessa
+      região não tem o que fazer dentro dela."
+    </p>
+    <div class="dr-callout-author">— Dr. Rodrigo M. Eziliani · CRM 112761/SP</div>
+  </div>
+
+  <div class="page-num">5</div>
+</div>
+
+<!-- ── MÓDULO 03 — PÁGINA 2 ── -->
+<div class="page">
+  <div class="chapter-subtitle">Módulo 03 · Seu Corpo por Dentro</div>
+  <h2 class="chapter-title">O cronômetro biológico: colágeno e elastina</h2>
+  <div class="section-divider-line"></div>
+
+  <p class="body-text">
+    O envelhecimento não é um evento súbito, mas uma sequência de microperdas
+    moleculares silenciosas. A partir dos 30 anos, o corpo masculino reduz
+    progressivamente a produção de colágeno e elastina — as proteínas estruturais
+    que conferem firmeza, sustentação e elasticidade aos tecidos de toda a região íntima.
+  </p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-number">1%</div>
+      <div class="stat-label">Redução anual de colágeno a partir dos 30 anos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">30%</div>
+      <div class="stat-label">Perda de espessura dérmica até os 70 anos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">50%</div>
+      <div class="stat-label">Redução de ácido hialurônico endógeno na meia-idade</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">18m</div>
+      <div class="stat-label">Duração média de resultado com AH de alta reticulação</div>
+    </div>
+  </div>
+
+  <div class="sci-quote">
+    <p>
+      "Dermal collagen and elastin content in the penile skin decreases significantly
+      with age, following patterns similar to facial aging. This loss of structural
+      integrity contributes to changes in tissue turgor, projection, and overall
+      appearance that are objectively measurable and clinically significant."
+    </p>
+    <cite>Scarano A. et al. — Journal of Cosmetic Dermatology, 2021 · NCBI/PubMed</cite>
+  </div>
+
+  <p class="body-text">
+    Na região íntima, a perda de colágeno e elastina se traduz em <strong>esvaziamento tecidual</strong>:
+    a pele torna-se mais fina, mais flácida, e o tecido subcutâneo que antes conferia
+    aspecto de preenchimento e vigor começa a sofrer atrofia progressiva. Paralelamente,
+    ocorre redução natural do ácido hialurônico endógeno — a molécula que retém água
+    e garante o volume hídrico dos tecidos.
+  </p>
+
+  <p class="body-text">
+    Quando essa hidratação interna cai, a aparência torna-se menos vital. O que antes
+    projetava passa a parecer retraído, mesmo que a estrutura interna esteja preservada
+    e plenamente funcional. <strong>Entender que esse processo é químico e biológico — não
+    moral nem relacionado à masculinidade — tira um peso enorme dos ombros.</strong> Você
+    não está falhando como homem. Está vivendo um processo natural que hoje a
+    medicina sabe exatamente como tratar.
+  </p>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--blue-med);margin:28px 0 16px;">
+    Retração vs. Flacidez: o impacto visual
+  </h3>
+
+  <p class="body-text">
+    Um dos fenômenos que mais afetam a autoconfiança masculina é a sensação de
+    retração. Em muitos casos, a anatomia interna permanece completamente intacta
+    e funcional — mas o "envelope" externo (pele, fáscias superficiais e gordura
+    suprapúbica) muda de forma com o tempo.
+  </p>
+
+  <p class="body-text">
+    O acúmulo de gordura na região do púbis, somado à flacidez da pele, cria um efeito
+    visual de encurtamento e perda de projeção. A harmonização íntima atua
+    precisamente na correção desse envelope: ao devolver volume controlado para a
+    derme e as camadas subcutâneas, a estrutura interna pode se expressar com o vigor
+    que já possui — mas que estava sendo obscurecido pela flacidez superficial.
+  </p>
+
+  <div class="success-box">
+    <div style="font-size:1.6rem;flex-shrink:0;margin-top:2px;">💡</div>
+    <div>
+      <h4>O princípio da engenharia tecidual</h4>
+      <p>
+        É um ajuste de engenharia: trabalhamos nas camadas externas para que a estrutura
+        interna apareça com o vigor que já tem. Não criamos algo artificial — removemos
+        o obstáculo que estava impedindo o que é real de aparecer.
+      </p>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--blue-med);margin:28px 0 16px;">
+    Por que exercícios e suplementação não resolvem sozinhos
+  </h3>
+
+  <p class="body-text">
+    Exercícios físicos e suplementação têm papel fundamental na saúde global, no
+    metabolismo, na produção hormonal e até na síntese sistêmica de colágeno. Mas a
+    anatomia da região íntima possui particularidades de vascularização e distribuição
+    tecidual que limitam o quanto estímulos sistêmicos conseguem entregar localmente.
+  </p>
+
+  <p class="body-text">
+    Não existe treino ou suplemento capaz de depositar colágeno diretamente em um
+    plano específico de tecido com a precisão milimétrica que bioestimuladores e
+    preenchedores oferecem. É aqui que a biotecnologia médica, quando corretamente
+    aplicada, torna-se a maior aliada do homem que busca um nível de refinamento
+    que o corpo sozinho não consegue entregar.
+  </p>
+
+  <div class="page-num">6</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MÓDULO 04 — DIVISOR
+══════════════════════════════════════ -->
+<div class="module-divider" id="modulo04">
+  <div class="module-number">04</div>
+  <div class="module-title-block">
+    <div class="module-label">Quarto Módulo</div>
+    <h2>Ácido Hialurônico</h2>
+    <p>Como o preenchimento realmente funciona — ciência, técnica e segurança</p>
+  </div>
+</div>
+
+<!-- ── MÓDULO 04 — PÁGINA 1 ── -->
+<div class="page">
+  <div class="chapter-subtitle">Módulo 04 · Ácido Hialurônico</div>
+  <h2 class="chapter-title">O padrão ouro da harmonização íntima</h2>
+  <div class="section-divider-line"></div>
+
+  <p class="lead-text">
+    O Ácido Hialurônico (AH) é consagrado na medicina como padrão ouro para
+    preenchimentos dérmicos. Sua aplicação na região íntima masculina segue os
+    mesmos princípios rigorosos de segurança utilizados em face, mãos e outras
+    regiões anatomicamente complexas.
+  </p>
+
+  <p class="body-text">
+    O AH é um polissacarídeo presente naturalmente no organismo — especialmente
+    na pele, nas articulações e no humor vítreo dos olhos. É responsável por reter água,
+    conferir volume e elasticidade aos tecidos. Na medicina estética, utilizamos uma
+    versão produzida em laboratório por fermentação bacteriana, altamente purificada
+    e com biocompatibilidade comprovada por décadas de uso clínico mundial.
+  </p>
+
+  <p class="body-text">
+    Para ser utilizado como preenchedor estrutural, esse AH passa por um processo
+    chamado <strong>reticulação (crosslinking)</strong>: moléculas individuais são ligadas umas às
+    outras, formando uma rede tridimensional estável. Quanto maior a reticulação,
+    mais firme e durável é o gel — e mais adequado para regiões que exigem
+    sustentação mecânica, como a íntima masculina.
+  </p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Processo de Reticulação do AH — Do Monômero ao Gel Estrutural</div>
+    <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+      <defs>
+        <marker id="arr4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#1a3a5c"/>
+        </marker>
+      </defs>
+
+      <!-- Phase 1: Molecules -->
+      <rect x="20" y="60" width="140" height="80" rx="8" fill="#f0eae0" stroke="#C9A84C" stroke-width="1"/>
+      <circle cx="60" cy="90" r="12" fill="#1a3a5c" opacity="0.6"/>
+      <circle cx="100" cy="95" r="10" fill="#1a3a5c" opacity="0.5"/>
+      <circle cx="80" cy="115" r="11" fill="#1a3a5c" opacity="0.7"/>
+      <circle cx="130" cy="105" r="9" fill="#1a3a5c" opacity="0.4"/>
+      <text x="90" y="155" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="9">Moléculas livres</text>
+      <text x="90" y="167" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="8">(AH não reticulado)</text>
+
+      <!-- Arrow 1 -->
+      <path d="M165,100 L200,100" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <text x="182" y="92" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">crosslink</text>
+
+      <!-- Phase 2: Network -->
+      <rect x="205" y="60" width="140" height="80" rx="8" fill="#f0eae0" stroke="#C9A84C" stroke-width="1"/>
+      <circle cx="245" cy="85" r="10" fill="#1a3a5c" opacity="0.8"/>
+      <line x1="255" y1="85" x2="285" y2="90" stroke="#C9A84C" stroke-width="1.5"/>
+      <circle cx="295" cy="90" r="10" fill="#1a3a5c" opacity="0.8"/>
+      <line x1="285" y1="100" x2="265" y2="120" stroke="#C9A84C" stroke-width="1.5"/>
+      <circle cx="265" cy="120" r="10" fill="#1a3a5c" opacity="0.8"/>
+      <line x1="275" y1="120" x2="315" y2="115" stroke="#C9A84C" stroke-width="1.5"/>
+      <circle cx="315" cy="115" r="9" fill="#1a3a5c" opacity="0.8"/>
+      <text x="275" y="155" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="9">Rede tridimensional</text>
+      <text x="275" y="167" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="8">(AH reticulado)</text>
+
+      <!-- Arrow 2 -->
+      <path d="M350,100 L385,100" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <text x="367" y="92" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">injeção</text>
+
+      <!-- Phase 3: In tissue -->
+      <rect x="390" y="40" width="290" height="120" rx="8" fill="#f0eae0" stroke="#C9A84C" stroke-width="1.5"/>
+      <!-- Tissue layers -->
+      <rect x="390" y="40" width="290" height="25" rx="4" fill="#e8d5b0" opacity="0.7"/>
+      <text x="535" y="57" text-anchor="middle" fill="#5a3a10" font-family="Montserrat" font-size="9" font-weight="700">DERME</text>
+      <!-- AH network in tissue -->
+      <circle cx="450" cy="105" r="18" fill="#1a3a5c" opacity="0.2" stroke="#C9A84C" stroke-width="1"/>
+      <circle cx="490" cy="95" r="15" fill="#1a3a5c" opacity="0.2" stroke="#C9A84C" stroke-width="1"/>
+      <circle cx="530" cy="110" r="20" fill="#1a3a5c" opacity="0.2" stroke="#C9A84C" stroke-width="1"/>
+      <circle cx="575" cy="98" r="16" fill="#1a3a5c" opacity="0.2" stroke="#C9A84C" stroke-width="1"/>
+      <circle cx="615" cy="112" r="14" fill="#1a3a5c" opacity="0.2" stroke="#C9A84C" stroke-width="1"/>
+      <!-- Water droplets -->
+      <text x="450" y="108" text-anchor="middle" fill="#1a3a5c" font-size="10">💧</text>
+      <text x="530" y="113" text-anchor="middle" fill="#1a3a5c" font-size="10">💧</text>
+      <text x="615" y="115" text-anchor="middle" fill="#1a3a5c" font-size="10">💧</text>
+      <text x="535" y="175" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="9">Volume + Hidratação local (até 1000× o peso em água)</text>
+    </svg>
+  </div>
+
+  <div class="dr-callout">
+    <div class="dr-callout-label">Perspectiva Clínica · Dr. Rodrigo Eziliani</div>
+    <p>
+      "Na medicina, o segredo do sucesso é o material certo na camada certa. O Ácido
+      Hialurônico é a ferramenta. A anatomia é o mapa. A técnica é o caminho entre os
+      dois. Sem domínio dos três, não há resultado — há risco."
+    </p>
+    <div class="dr-callout-author">— Dr. Rodrigo M. Eziliani · CRM 112761/SP</div>
+  </div>
+
+  <div class="page-num">7</div>
+</div>
+
+<!-- ── MÓDULO 04 — PÁGINA 2 ── -->
+<div class="page">
+  <div class="chapter-subtitle">Módulo 04 · Ácido Hialurônico</div>
+  <h2 class="chapter-title">O que diferencia um AH de qualidade</h2>
+  <div class="section-divider-line"></div>
+
+  <p class="body-text">
+    Nem todo Ácido Hialurônico é igual. Existe uma diferença técnica e clínica
+    fundamental entre um produto de qualidade farmacêutica e um produto sem
+    rastreabilidade ou registro regulatório. Para a região íntima masculina,
+    os critérios de seleção do material são inegociáveis.
+  </p>
+
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>Critério</th>
+        <th>AH de Qualidade</th>
+        <th>AH Inadequado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Reticulação</strong></td>
+        <td>Alta — gel firme e durável para regiões de mobilidade</td>
+        <td>Baixa — inadequado para sustentação estrutural</td>
+      </tr>
+      <tr>
+        <td><strong>Concentração</strong></td>
+        <td>20–25 mg/mL, ideal para volumização</td>
+        <td>Abaixo de 15 mg/mL — resultado fugaz</td>
+      </tr>
+      <tr>
+        <td><strong>Registro ANVISA/CE</strong></td>
+        <td>Presente, rastreável, com lote e validade</td>
+        <td>Ausente ou não apresentado ao paciente</td>
+      </tr>
+      <tr>
+        <td><strong>Reversibilidade</strong></td>
+        <td>Dissolvido por Hialuronidase em minutos</td>
+        <td>Materiais permanentes — irreversíveis</td>
+      </tr>
+      <tr>
+        <td><strong>Evidência clínica</strong></td>
+        <td>Publicações em periódicos revisados para região genital</td>
+        <td>Sem literatura específica ou embasamento</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--blue-med);margin:28px 0 16px;">
+    Por que usamos microcânula, não agulha convencional
+  </h3>
+
+  <p class="body-text">
+    No protocolo moderno de harmonização íntima, priorizamos o uso de
+    <strong>microcânulas rombas</strong> em vez de agulhas pontiagudas convencionais.
+    A microcânula tem ponta arredondada — não corta tecidos, mas os afasta
+    suavemente. Em uma região rica em feixes neurovasculares, essa escolha
+    técnica não é frescura: é critério fundamental de segurança.
+  </p>
+
+  <ul class="checklist">
+    <li>Redução significativa de hematomas e sangramentos por não perfurar vasos</li>
+    <li>Menor risco de lesão dos nervos e artérias dorsais do pênis</li>
+    <li>Melhor distribuição do material em leque a partir de poucos pontos de entrada</li>
+    <li>Menor desconforto durante e após o procedimento</li>
+    <li>Possibilidade de corrigir trajetória sem retirar o instrumento</li>
+    <li>Resultado final mais homogêneo e natural</li>
+  </ul>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--blue-med);margin:28px 0 16px;">
+    O momento do espelho: o que esperar
+  </h3>
+
+  <p class="body-text">
+    Uma das grandes vantagens da harmonização com AH é a possibilidade de observar
+    o impacto visual <strong>imediatamente após o procedimento</strong> — o "momento do espelho".
+    Ganho de volume, correção de assimetrias e melhora do vigor são claramente
+    perceptíveis ainda na clínica.
+  </p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot" style="font-size:0.65rem;">D0</div>
+      <div class="timeline-content">
+        <h4>Dia do procedimento</h4>
+        <p>Resultado imediato visível. Edema discreto esperado. Evitar calor, atrito e atividade física intensa.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="font-size:0.65rem;">D3</div>
+      <div class="timeline-content">
+        <h4>Primeiras 72 horas</h4>
+        <p>Pico de edema. Possíveis equimoses discretas nos pontos de entrada. Compressas frias intermitentes.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="font-size:0.65rem;">D10</div>
+      <div class="timeline-content">
+        <h4>7 a 10 dias</h4>
+        <p>Edema cedendo. Material começando integração tecidual. Início da percepção do resultado real.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="font-size:0.65rem;">D30</div>
+      <div class="timeline-content">
+        <h4>21 a 30 dias</h4>
+        <p>Resultado estabilizado. Material assume temperatura corporal, torna-se imperceptível ao toque. Naturalidade plena.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="font-size:0.65rem;">18m</div>
+      <div class="timeline-content">
+        <h4>12 a 18 meses — Durabilidade média</h4>
+        <p>Com metabolismo médio e bom cuidado local. Parte do benefício estrutural persiste além disso pelo estímulo indireto ao colágeno endógeno.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sci-quote">
+    <p>
+      "Hyaluronic acid fillers used in male genital augmentation demonstrate a favorable
+      safety profile when performed by trained physicians using standardized blunt cannula
+      techniques. Patient satisfaction rates exceed 87% at 6 months, with natural appearance
+      and tactile imperceptibility reported as primary satisfaction drivers."
+    </p>
+    <cite>Casavantes L. et al. — Journal of Sexual Medicine, 2016 · NCBI/PubMed</cite>
+  </div>
+
+  <div class="page-num">8</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MÓDULO 05 — DIVISOR
+══════════════════════════════════════ -->
+<div class="module-divider" id="modulo05">
+  <div class="module-number">05</div>
+  <div class="module-title-block">
+    <div class="module-label">Quinto Módulo</div>
+    <h2>Bioestimuladores</h2>
+    <p>A engenharia da regeneração — construindo firmeza a partir de dentro</p>
+  </div>
+</div>
+
+<!-- ── MÓDULO 05 ── -->
+<div class="page">
+  <div class="chapter-subtitle">Módulo 05 · Bioestimuladores</div>
+  <h2 class="chapter-title">Engenharia da regeneração</h2>
+  <div class="section-divider-line"></div>
+
+  <p class="lead-text">
+    Se o Ácido Hialurônico preenche o espaço, os Bioestimuladores de Colágeno
+    são os operários que reconstroem a estrutura. Eles não entregam volume imediato
+    como um gel — ativam o seu próprio organismo para produzir colágeno novo,
+    organizado e duradouro em locais específicos.
+  </p>
+
+  <p class="body-text">
+    Ao serem aplicados na derme ou hipoderme, os bioestimuladores geram uma
+    <strong>microinflamação controlada</strong>. Isso recruta fibroblastos — as células encarregadas
+    de produzir colágeno, elastina e os componentes da matriz extracelular. Ao longo
+    de semanas e meses, esses fibroblastos sintetizam novas fibras, engrossando e
+    firmando a pele progressivamente a partir de dentro.
+  </p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Mecanismo de Ação dos Bioestimuladores — Da Aplicação ao Colágeno</div>
+    <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+      <defs>
+        <marker id="arr5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#C9A84C"/>
+        </marker>
+      </defs>
+
+      <rect x="10" y="70" width="120" height="80" rx="8" fill="#1a3a5c"/>
+      <text x="70" y="102" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="9" font-weight="700">APLICAÇÃO</text>
+      <text x="70" y="118" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">Bioestimulador</text>
+      <text x="70" y="132" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">na derme</text>
+
+      <path d="M130,110 L160,110" stroke="#C9A84C" stroke-width="1.5" marker-end="url(#arr5)"/>
+      <text x="145" y="103" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="8">48–72h</text>
+
+      <rect x="160" y="70" width="120" height="80" rx="8" fill="#4a1a1a"/>
+      <text x="220" y="102" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="9" font-weight="700">INFLAMAÇÃO</text>
+      <text x="220" y="118" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">Controlada</text>
+      <text x="220" y="132" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">Recrutamento celular</text>
+
+      <path d="M280,110 L310,110" stroke="#C9A84C" stroke-width="1.5" marker-end="url(#arr5)"/>
+      <text x="295" y="103" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="8">1–2 sem</text>
+
+      <rect x="310" y="70" width="120" height="80" rx="8" fill="#1a4a2e"/>
+      <text x="370" y="102" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="9" font-weight="700">FIBROBLASTOS</text>
+      <text x="370" y="118" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">Ativação máxima</text>
+      <text x="370" y="132" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">Síntese de colágeno</text>
+
+      <path d="M430,110 L460,110" stroke="#C9A84C" stroke-width="1.5" marker-end="url(#arr5)"/>
+      <text x="445" y="103" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="8">30–90d</text>
+
+      <rect x="460" y="50" width="230" height="120" rx="8" fill="linear-gradient" stroke="#C9A84C" stroke-width="1.5"/>
+      <rect x="460" y="50" width="230" height="120" rx="8" fill="#0a1a0a"/>
+      <text x="575" y="90" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="10" font-weight="700">COLÁGENO NOVO</text>
+      <text x="575" y="108" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="9">Firmeza progressiva</text>
+      <text x="575" y="124" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="9">Pico: 30–90 dias</text>
+      <text x="575" y="140" text-anchor="middle" fill="#88bb88" font-family="Montserrat" font-size="9">Duração: até 24 meses</text>
+
+      <text x="350" y="200" text-anchor="middle" fill="#aaa" font-family="Montserrat" font-size="8" font-style="italic">
+        Baseado em: Moers-Carpi M. (2012) · Goldberg D. (2015) · Dermatologic Surgery
+      </text>
+    </svg>
+  </div>
+
+  <div class="dr-callout">
+    <div class="dr-callout-label">Perspectiva Clínica · Dr. Rodrigo Eziliani</div>
+    <p>
+      "Na ortopedia, reforçamos ligamentos para estabilizar articulações. Na estética,
+      reforçamos o colágeno para estabilizar o resultado. O bioestimulador é a preparação
+      do terreno. Pense assim: antes de construir uma obra, você prepara a fundação.
+      O bioestimulador é a fundação. O ácido hialurônico é a construção."
+    </p>
+    <div class="dr-callout-author">— Dr. Rodrigo M. Eziliani · CRM 112761/SP</div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--blue-med);margin:28px 0 16px;">
+    O Combo Alpha — A sinergia que entrega o melhor resultado
+  </h3>
+
+  <p class="body-text">
+    A excelência está na combinação estratégica: <strong>bioestimuladores para qualidade de
+    pele + Ácido Hialurônico para volumização</strong>. Primeiro preparamos o terreno com o
+    bioestimulador; depois esculpimos o resultado com o preenchedor. Essa combinação
+    inteligente — o Combo Alpha — entrega resultados superiores, mais duradouros e
+    mais naturais do que qualquer uma das modalidades isolada.
+  </p>
+
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>Característica</th>
+        <th>AH isolado</th>
+        <th>Bioestimulador isolado</th>
+        <th>Combo Alpha ⭐</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Resultado imediato</strong></td>
+        <td>✓ Sim</td>
+        <td>✗ Não</td>
+        <td>✓ Sim</td>
+      </tr>
+      <tr>
+        <td><strong>Firmeza estrutural</strong></td>
+        <td>Moderada</td>
+        <td>Alta</td>
+        <td>Máxima</td>
+      </tr>
+      <tr>
+        <td><strong>Duração do resultado</strong></td>
+        <td>12–18 meses</td>
+        <td>18–24 meses</td>
+        <td>Até 24+ meses</td>
+      </tr>
+      <tr>
+        <td><strong>Qualidade de pele</strong></td>
+        <td>Moderada</td>
+        <td>Alta</td>
+        <td>Máxima</td>
+      </tr>
+      <tr>
+        <td><strong>Reversibilidade</strong></td>
+        <td>Total (Hialuronidase)</td>
+        <td>Parcial</td>
+        <td>Parcial (AH reversível)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sci-quote">
+    <p>
+      "The combination of biostimulators with hyaluronic acid fillers in aesthetic
+      procedures demonstrates synergistic effects, with patients reporting superior
+      satisfaction scores compared to monotherapy. The biostimulator-first approach
+      creates an optimal tissue environment for subsequent volumization."
+    </p>
+    <cite>Lorenc P. et al. — Aesthetic Surgery Journal, 2019 · NCBI/PubMed</cite>
+  </div>
+
+  <div class="page-num">9</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MÓDULO 06 — DIVISOR
+══════════════════════════════════════ -->
+<div class="module-divider" id="modulo06">
+  <div class="module-number">06</div>
+  <div class="module-title-block">
+    <div class="module-label">Sexto Módulo</div>
+    <h2>Segurança Máxima</h2>
+    <p>Como não cair em mãos erradas — os critérios inegociáveis</p>
+  </div>
+</div>
+
+<!-- ── MÓDULO 06 ── -->
+<div class="page">
+  <div class="chapter-subtitle">Módulo 06 · Segurança Máxima</div>
+  <h2 class="chapter-title">Por que o barato sai extremamente caro nesse caso</h2>
+  <div class="section-divider-line"></div>
+
+  <p class="lead-text">
+    A região pélvica é uma das mais vascularizadas e inervadas do corpo humano.
+    Artérias, veias e nervos percorrem essa área em uma densidade que exige respeito
+    absoluto. Um milímetro na camada errada pode significar complicações sérias,
+    permanentes e dolorosas.
+  </p>
+
+  <p class="body-text">
+    Harmonização íntima não é lugar para esteticistas sem formação médica,
+    profissionais que "fazem de tudo" ou clínicas que se anunciam com preços muito
+    abaixo do mercado. <strong>Somente médicos com CRM ativo e treinamento profundo
+    em anatomia regional possuem a base necessária para atuar com segurança real
+    nessa região.</strong>
+  </p>
+
+  <div class="alert-box">
+    <div class="alert-icon">⚠️</div>
+    <div>
+      <h4>Complicações descritas na literatura quando realizados por não especialistas</h4>
+      <p>
+        Necrose tecidual por oclusão vascular, hematomas expansivos, dor neuropática
+        crônica, distribuição irregular e assimétrica do material, nódulos palpáveis,
+        infecção e em casos extremos necessidade de desbridamento cirúrgico. Esses
+        eventos são raros com profissionais treinados — e alarmantemente comuns
+        em clínicas sem qualificação adequada.
+      </p>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--blue-med);margin:28px 0 16px;">
+    O checklist de segurança — todos os itens são inegociáveis
+  </h3>
+
+  <ul class="checklist">
+    <li>O profissional é médico com CRM ativo e verificável no site do CFM (cfm.org.br)?</li>
+    <li>Ele tem treinamento específico em harmonização íntima masculina — não apenas em estética facial?</li>
+    <li>O material utilizado é AH ou bioestimulador absorvível, com marca, lote e validade apresentados antes do procedimento?</li>
+    <li>O procedimento será realizado com microcânulas na região íntima — não apenas com agulhas convencionais?</li>
+    <li>A clínica possui estrutura adequada para suporte e manejo de intercorrências?</li>
+    <li>Houve consulta prévia detalhada — com anamnese, avaliação física e escuta das suas expectativas — antes de qualquer indicação?</li>
+    <li>O médico foi transparente sobre riscos, limites e o que é ou não possível?</li>
+    <li>O profissional tem disponibilidade para atendimento pós-procedimento?</li>
+  </ul>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--blue-med);margin:28px 0 16px;">
+    A Hialuronidase — o botão de delete da medicina estética
+  </h3>
+
+  <p class="body-text">
+    Qualquer procedimento injetável carrega risco. A diferença entre segurança e perigo
+    real está na capacidade de resolução. A <strong>Hialuronidase</strong> — enzima capaz de dissolver
+    o Ácido Hialurônico em minutos — é o mecanismo de segurança mais importante
+    da medicina estética moderna.
+  </p>
+
+  <p class="body-text">
+    Em caso de distribuição irregular, nódulo, oclusão vascular ou qualquer
+    intercorrência, a solução existe e está disponível — mas somente nas mãos de
+    quem tem treinamento para identificar a necessidade e executar a dissolução
+    corretamente. <strong>Não existe Hialuronidase disponível em clínicas de estética
+    não médicas.</strong> Esse é mais um motivo pelo qual o procedimento deve ser
+    realizado exclusivamente por médico.
+  </p>
+
+  <div class="dr-callout">
+    <div class="dr-callout-label">Perspectiva Clínica · Dr. Rodrigo Eziliani</div>
+    <p>
+      "Se algum profissional pressionar por decisão imediata, não apresentar o material
+      que vai usar, prometer resultados irreais sem avaliação prévia, ou não souber
+      responder com clareza sobre técnica, produto e riscos — saia. Isso não é medicina
+      séria, e você merece medicina séria. Um bom médico vai responder todas as suas
+      perguntas com calma e sem pressa. Qualquer sinal de irritação ou evasão é sinal
+      para reconsiderar."
+    </p>
+    <div class="dr-callout-author">— Dr. Rodrigo M. Eziliani · CRM 112761/SP</div>
+  </div>
+
+  <div class="page-num">10</div>
+</div>
+<!-- ══════════════════════════════════════
+     MÓDULO 07 — DIVISOR
+══════════════════════════════════════ -->
+<div class="module-divider" id="modulo07">
+  <div class="module-number">07</div>
+  <div class="module-title-block">
+    <div class="module-label">Sétimo Módulo</div>
+    <h2>Recuperação Alpha</h2>
+    <p>O que fazer nos primeiros dias — onde o resultado é selado</p>
+  </div>
+</div>
+
+<!-- ── MÓDULO 07 — PÁGINA 1 ── -->
+<div class="page">
+  <div class="chapter-subtitle">Módulo 07 · Recuperação Alpha</div>
+  <h2 class="chapter-title">As primeiras 48 horas</h2>
+  <div class="section-divider-line"></div>
+
+  <p class="lead-text">
+    Na ortopedia, o pós-operatório é onde o resultado é selado. Na estética íntima
+    não é diferente. O procedimento é a semente — a recuperação é o solo onde
+    ela cresce. Respeitar esse processo não é opcional; é parte integrante do protocolo.
+  </p>
+
+  <p class="body-text">
+    Nas primeiras 48 horas após o procedimento, o corpo inicia a integração do
+    material. É normal observar <strong>leve inchaço local</strong> e eventualmente pequenos
+    hematomas nas áreas de entrada da microcânula. Esses sinais são esperados e
+    fazem parte do processo de adaptação tecidual — não são sinal de problema.
+  </p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Linha do Tempo — Recuperação Alpha</div>
+    <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+      <defs>
+        <marker id="arr7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#C9A84C"/>
+        </marker>
+      </defs>
+
+      <!-- Timeline line -->
+      <line x1="40" y1="100" x2="660" y2="100" stroke="rgba(201,168,76,0.3)" stroke-width="2"/>
+
+      <!-- Day 0 -->
+      <circle cx="80" cy="100" r="18" fill="#1a3a5c" stroke="#C9A84C" stroke-width="1.5"/>
+      <text x="80" y="105" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="9" font-weight="700">D0</text>
+      <text x="80" y="135" text-anchor="middle" fill="#555" font-family="Montserrat" font-size="8">Procedimento</text>
+      <text x="80" y="148" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="7">Compressas frias</text>
+
+      <!-- Day 2 -->
+      <circle cx="200" cy="100" r="18" fill="#4a1a1a" stroke="#C9A84C" stroke-width="1.5"/>
+      <text x="200" y="105" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="9" font-weight="700">D2</text>
+      <text x="200" y="135" text-anchor="middle" fill="#555" font-family="Montserrat" font-size="8">Edema reduzindo</text>
+      <text x="200" y="148" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="7">Rotina leve liberada</text>
+
+      <!-- Day 7 -->
+      <circle cx="340" cy="100" r="18" fill="#1a4a2e" stroke="#C9A84C" stroke-width="1.5"/>
+      <text x="340" y="105" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="9" font-weight="700">D7</text>
+      <text x="340" y="135" text-anchor="middle" fill="#555" font-family="Montserrat" font-size="8">Exercícios leves</text>
+      <text x="340" y="148" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="7">Integração em curso</text>
+
+      <!-- Day 15 -->
+      <circle cx="480" cy="100" r="22" fill="#C9A84C"/>
+      <text x="480" y="105" text-anchor="middle" fill="#000" font-family="Montserrat" font-size="9" font-weight="800">D15</text>
+      <text x="480" y="135" text-anchor="middle" fill="#555" font-family="Montserrat" font-size="8">Vida sexual plena</text>
+      <text x="480" y="148" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="7">Material integrado</text>
+
+      <!-- Day 30 -->
+      <circle cx="620" cy="100" r="22" fill="#0a1a0a" stroke="#C9A84C" stroke-width="2"/>
+      <text x="620" y="105" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="9" font-weight="800">D30</text>
+      <text x="620" y="135" text-anchor="middle" fill="#555" font-family="Montserrat" font-size="8">Resultado estável</text>
+      <text x="620" y="148" text-anchor="middle" fill="#888" font-family="Montserrat" font-size="7">Naturalidade plena</text>
+
+      <!-- Danger zone label -->
+      <rect x="55" y="55" width="400" height="22" rx="4" fill="rgba(255,68,68,0.08)" stroke="rgba(255,68,68,0.2)" stroke-width="1"/>
+      <text x="255" y="70" text-anchor="middle" fill="#cc4444" font-family="Montserrat" font-size="8" font-weight="600">⚠ Período crítico — evitar esforço físico intenso e atividade sexual</text>
+
+      <text x="350" y="185" text-anchor="middle" fill="#aaa" font-family="Montserrat" font-size="8" font-style="italic">
+        Protocolo baseado em: Casavantes L. et al. (2016) e experiência clínica do Dr. Rodrigo Eziliani
+      </text>
+    </svg>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot" style="font-size:0.65rem;">48h</div>
+      <div class="timeline-content">
+        <h4>Primeiras 48 horas — Controle do edema</h4>
+        <p>Compressas frias intermitentes (nunca gelo direto) por ciclos de 15 minutos ajudam a controlar
+        o inchaço. Evite calor excessivo, sauna, banhos quentes prolongados e roupas apertadas.
+        Analgésicos simples prescritos pelo médico são suficientes para o desconforto esperado.
+        <strong>Dor intensa ou progressiva exige contato imediato com seu médico.</strong></p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="font-size:0.65rem;">D2</div>
+      <div class="timeline-content">
+        <h4>Retorno à rotina leve</h4>
+        <p>Atividades cotidianas e trabalho sem esforço físico intenso podem ser retomados
+        praticamente no dia seguinte. Exercícios leves como caminhada estão liberados a partir
+        do segundo ou terceiro dia.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="font-size:0.65rem;">D7</div>
+      <div class="timeline-content">
+        <h4>Exercícios moderados</h4>
+        <p>Treinos de membros superiores e core com carga moderada podem ser retomados.
+        Treinos intensos de membros inferiores, ciclismo e esportes de impacto exigem avaliação
+        individual do seu médico — o atrito e pressão nessa região podem deslocar o material
+        antes da integração completa.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="font-size:0.65rem;">D15</div>
+      <div class="timeline-content">
+        <h4>A Regra de Ouro — 15 dias</h4>
+        <p>Quinze dias sem atividade sexual plena. Esse é o tempo necessário para que AH e
+        bioestimuladores se integrem completamente ao tecido e para que as microincisões
+        cicatrizem. <strong>Quinze dias de paciência para até 18 meses de excelência.</strong> Essa
+        equação sempre vale a pena.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="font-size:0.65rem;">D30</div>
+      <div class="timeline-content">
+        <h4>Resultado consolidado — Seu novo padrão</h4>
+        <p>O material assume a temperatura corporal, integra-se plenamente ao tecido e torna-se
+        indistinguível ao toque. O que se percebe é apenas vigor, projeção e firmeza naturais.
+        Não há sensação de corpo estranho. É aqui que a psicologia da confiança encontra
+        a anatomia restaurada.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dr-callout">
+    <div class="dr-callout-label">Perspectiva Clínica · Dr. Rodrigo Eziliani</div>
+    <p>
+      "Na ortopedia, o pós-operatório é onde o resultado é selado. Na estética íntima não
+      é diferente. Respeite o tempo do seu corpo — ele está trabalhando para você.
+      Um procedimento bem executado com recuperação mal conduzida entrega resultado
+      médio. Um procedimento bem executado com recuperação respeitada entrega excelência."
+    </p>
+    <div class="dr-callout-author">— Dr. Rodrigo M. Eziliani · CRM 112761/SP</div>
+  </div>
+
+  <div class="page-num">11</div>
+</div>
+
+<!-- ── MÓDULO 07 — PÁGINA 2 ── -->
+<div class="page">
+  <div class="chapter-subtitle">Módulo 07 · Recuperação Alpha</div>
+  <h2 class="chapter-title">Sinais que merecem atenção médica imediata</h2>
+  <div class="section-divider-line"></div>
+
+  <p class="body-text">
+    A grande maioria dos procedimentos — quando realizados por médico treinado
+    com material de qualidade — transcorre sem intercorrências. Mas medicina séria
+    significa também preparar o paciente para reconhecer os raros sinais que exigem
+    atenção imediata.
+  </p>
+
+  <div class="alert-box">
+    <div class="alert-icon">🚨</div>
+    <div>
+      <h4>Entre em contato com seu médico IMEDIATAMENTE se observar:</h4>
+      <p>
+        Dor progressiva e intensa após as primeiras 24 horas, sem melhora com analgésicos
+        simples — área de pele com coloração esbranquiçada, acinzentada ou muito mais
+        pálida do que o entorno (sinal de comprometimento vascular) — hematoma expansivo
+        que cresce visivelmente ao longo das horas — febre acima de 38°C associada a dor
+        local — sensação de dormência persistente além das primeiras 24 horas.
+      </p>
+    </div>
+  </div>
+
+  <p class="body-text">
+    Esses sinais são raros, mas quando presentes exigem avaliação médica urgente.
+    Um médico sério sempre fornece seu contato direto ao paciente após o procedimento
+    justamente para esse tipo de situação. <strong>Se o seu médico não forneceu um contato
+    de emergência pós-procedimento, isso é um sinal de alerta sobre o nível de cuidado
+    que você recebeu.</strong>
+  </p>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--blue-med);margin:28px 0 16px;">
+    Resultado consolidado — a imagem que você escolheu ser
+  </h3>
+
+  <p class="body-text">
+    Após o período de adaptação completo, algo sutil mas profundo acontece.
+    A imagem que você tem de si passa a refletir o homem que você escolheu ser.
+    Não há mais dissonância entre sua identidade interna e o que você vê. Não há
+    mais ruído mental consumindo energia que poderia ser direcionada para o que
+    realmente importa — liderança, presença, conexão, performance.
+  </p>
+
+  <p class="body-text">
+    Esse é o verdadeiro resultado da harmonização íntima bem conduzida: não apenas
+    uma mudança estética, mas a remoção definitiva de um ponto de ruído que estava
+    operando silenciosamente há anos. Quando esse ruído para, o silêncio que fica
+    é produtivo. É liberdade.
+  </p>
+
+  <div class="success-box">
+    <div style="font-size:1.6rem;flex-shrink:0;margin-top:2px;">🎯</div>
+    <div>
+      <h4>O estado Alpha — o objetivo real do protocolo</h4>
+      <p>
+        Entrar em qualquer ambiente — uma reunião, a academia, uma situação de intimidade —
+        e não ter uma única parte de você monitorando, defendendo ou compensando.
+        Estar inteiro. Estar presente. Isso não é arrogância. É integridade total.
+      </p>
+    </div>
+  </div>
+
+  <div class="page-num">12</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MÓDULO 08 — DIVISOR
+══════════════════════════════════════ -->
+<div class="module-divider" id="modulo08">
+  <div class="module-number">08</div>
+  <div class="module-title-block">
+    <div class="module-label">Oitavo Módulo</div>
+    <h2>Manutenção</h2>
+    <p>Como prolongar o resultado e construir longevidade estética</p>
+  </div>
+</div>
+
+<!-- ── MÓDULO 08 — PÁGINA 1 ── -->
+<div class="page">
+  <div class="chapter-subtitle">Módulo 08 · Manutenção</div>
+  <h2 class="chapter-title">A moldura do vigor</h2>
+  <div class="section-divider-line"></div>
+
+  <p class="lead-text">
+    A harmonização é a obra de arte; a pele é a moldura. Cuidar da pele da região
+    íntima não é um detalhe secundário — é proteger o investimento que você fez
+    em si mesmo e multiplicar a durabilidade do resultado que conquistou.
+  </p>
+
+  <p class="body-text">
+    A pele da região íntima é fina, sensível e submetida diariamente a atrito, umidade
+    e variações térmicas consideráveis. Sem cuidados adequados, ela é a primeira a
+    mostrar os sinais do envelhecimento. Com os cuidados certos, ela se torna aliada
+    de longo prazo na manutenção da estética e da autoconfiança.
+  </p>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--blue-med);margin:28px 0 16px;">
+    Ativos tópicos e hábitos de longevidade
+  </h3>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot" style="font-size:1rem;">C</div>
+      <div class="timeline-content">
+        <h4>Vitamina C Estabilizada — O cofator do colágeno</h4>
+        <p>Cofator essencial na síntese de colágeno, a vitamina C estimula a produção de colágeno
+        tipo I e inibe a enzima colagenase, que degrada as fibras existentes. Formulações com
+        concentração entre 10% e 20% têm evidência robusta na dermatologia. Aplicação
+        tópica noturna, após higienização.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="font-size:0.8rem;">AH</div>
+      <div class="timeline-content">
+        <h4>AH Tópico de Baixo Peso Molecular</h4>
+        <p>Penetra nas camadas superficiais da epiderme, melhorando hidratação local e sensação
+        de turgor sem necessidade de injeção. Complementa o AH injetável ao atuar na camada
+        mais externa da pele, que os procedimentos injetáveis não alcançam diretamente.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="font-size:0.8rem;">pH</div>
+      <div class="timeline-content">
+        <h4>Produtos Syndet — Higienização que protege</h4>
+        <p>Sabonetes sem detergentes alcalinos que mantêm o pH próximo ao fisiológico da pele
+        íntima. A higienização com sabões comuns eleva o pH local, altera a microbiota protetora
+        e acelera a degradação das proteínas estruturais da derme. É uma das mudanças mais
+        simples e mais impactantes que você pode implementar hoje.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="font-size:0.8rem;">👔</div>
+      <div class="timeline-content">
+        <h4>Roupa e Microambiente</h4>
+        <p>Tecidos sintéticos apertados aumentam atrito, temperatura e umidade — condições que
+        aceleram o envelhecimento local. Algodão, modal e tecidos naturais com bom caimento
+        são aliados concretos da longevidade estética da região.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Nutrição Sistêmica para o Colágeno</div>
+    <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+
+      <!-- Center -->
+      <circle cx="350" cy="130" r="55" fill="#1a3a5c" stroke="#C9A84C" stroke-width="2"/>
+      <text x="350" y="125" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="11" font-weight="800">COLÁGENO</text>
+      <text x="350" y="142" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="9">síntese ótima</text>
+
+      <!-- Nodes -->
+      <circle cx="150" cy="50" r="40" fill="#1a4a2e" stroke="#C9A84C" stroke-width="1"/>
+      <text x="150" y="46" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="9" font-weight="700">PROTEÍNA</text>
+      <text x="150" y="60" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">Gly · Pro · Hyp</text>
+
+      <circle cx="560" cy="50" r="40" fill="#1a4a2e" stroke="#C9A84C" stroke-width="1"/>
+      <text x="560" y="46" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="9" font-weight="700">VIT. C</text>
+      <text x="560" y="60" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">Cofator essential</text>
+
+      <circle cx="100" cy="190" r="40" fill="#4a2a00" stroke="#C9A84C" stroke-width="1"/>
+      <text x="100" y="186" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="9" font-weight="700">ZINCO</text>
+      <text x="100" y="200" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">Cofator enzimático</text>
+
+      <circle cx="600" cy="190" r="40" fill="#4a2a00" stroke="#C9A84C" stroke-width="1"/>
+      <text x="600" y="186" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="9" font-weight="700">ÔMEGA-3</text>
+      <text x="600" y="200" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">Anti-inflamatório</text>
+
+      <circle cx="350" cy="235" r="35" fill="#2a1a4a" stroke="#C9A84C" stroke-width="1"/>
+      <text x="350" y="231" text-anchor="middle" fill="#fff" font-family="Montserrat" font-size="9" font-weight="700">SILÍCIO</text>
+      <text x="350" y="245" text-anchor="middle" fill="#C9A84C" font-family="Montserrat" font-size="8">Org. · estrutural</text>
+
+      <!-- Lines -->
+      <line x1="185" y1="70" x2="305" y2="105" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" stroke-dasharray="4"/>
+      <line x1="520" y1="70" x2="400" y2="105" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" stroke-dasharray="4"/>
+      <line x1="135" y1="170" x2="300" y2="150" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" stroke-dasharray="4"/>
+      <line x1="565" y1="170" x2="405" y2="150" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" stroke-dasharray="4"/>
+      <line x1="350" y1="200" x2="350" y2="185" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" stroke-dasharray="4"/>
+    </svg>
+  </div>
+
+  <div class="sci-quote">
+    <p>
+      "Oral supplementation with hydrolyzed collagen peptides combined with vitamin C
+      significantly improves skin elasticity, hydration and collagen density in the dermis.
+      The synergistic effect is particularly pronounced in photoaged and mechanically
+      stressed skin areas."
+    </p>
+    <cite>Proksch E. et al. — Skin Pharmacology and Physiology, 2014 · NCBI/PubMed</cite>
+  </div>
+
+  <div class="page-num">13</div>
+</div>
+
+<!-- ── MÓDULO 08 — PÁGINA 2 ── -->
+<div class="page">
+  <div class="chapter-subtitle">Módulo 08 · Manutenção</div>
+  <h2 class="chapter-title">A harmonização como estratégia, não como evento único</h2>
+  <div class="section-divider-line"></div>
+
+  <p class="body-text">
+    Um dos erros mais comuns é tratar a harmonização íntima como um evento pontual
+    com prazo de validade — fazer uma vez e esperar que dure para sempre. A medicina
+    estética moderna não funciona assim. Ela funciona como a nutrição, o exercício e
+    os cuidados com a saúde: os melhores resultados são de quem mantém uma
+    <strong>estratégia consistente ao longo do tempo.</strong>
+  </p>
+
+  <div class="sci-quote">
+    <p>
+      "Preventive aesthetic maintenance protocols yield outcomes significantly superior
+      to corrective interventions. Patients who maintain regular biostimulation schedules
+      demonstrate better tissue quality, reduced filler volume requirements, and higher
+      long-term satisfaction scores compared to interval treatment groups."
+    </p>
+    <cite>Fernández-Cossío S. et al. — Journal of Cosmetic and Laser Therapy, 2018</cite>
+  </div>
+
+  <p class="body-text">
+    Reforços planejados a cada 12 a 14 meses mantêm o estímulo de colágeno ativo
+    e evitam que a flacidez avance. Quem trata de forma preventiva e regular obtém
+    resultados superiores com volumes menores de material, menor custo ao longo
+    do tempo e naturalidade máxima.
+  </p>
+
+  <div class="dr-callout">
+    <div class="dr-callout-label">Perspectiva Clínica · Dr. Rodrigo Eziliani</div>
+    <p>
+      "Da mesma forma que ninguém espera ter uma cárie avançada para ir ao dentista,
+      não faz sentido esperar que a flacidez íntima esteja em grau avançado para buscar
+      a medicina estética. Prevenção é sempre mais simples, mais barata e mais eficiente
+      do que restauração. O homem que entende isso não está sendo reativo com o próprio
+      corpo — está sendo estratégico."
+    </p>
+    <div class="dr-callout-author">— Dr. Rodrigo M. Eziliani · CRM 112761/SP</div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--blue-med);margin:28px 0 16px;">
+    Protocolo de manutenção recomendado
+  </h3>
+
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>Período</th>
+        <th>Ação recomendada</th>
+        <th>Objetivo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>D30 pós-procedimento</strong></td>
+        <td>Consulta de avaliação de resultado</td>
+        <td>Verificar integração, simetria e satisfação</td>
+      </tr>
+      <tr>
+        <td><strong>3 meses</strong></td>
+        <td>Avaliação de bioestimulação (se aplicável)</td>
+        <td>Checar evolução do colágeno novo</td>
+      </tr>
+      <tr>
+        <td><strong>12–14 meses</strong></td>
+        <td>Reforço estratégico planejado</td>
+        <td>Manter estímulo, evitar regressão</td>
+      </tr>
+      <tr>
+        <td><strong>Contínuo</strong></td>
+        <td>Cuidados tópicos + nutrição + rotina</td>
+        <td>Maximizar longevidade do resultado</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-num">14</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PERGUNTAS FREQUENTES
+══════════════════════════════════════ -->
+<div class="module-divider" id="faq" style="background:linear-gradient(160deg,#111,#1a1a1a);">
+  <div class="module-number" style="color:rgba(201,168,76,0.1);">FAQ</div>
+  <div class="module-title-block">
+    <div class="module-label">Perguntas Frequentes</div>
+    <h2>Respondidas pelo Dr. Rodrigo</h2>
+    <p>As dúvidas mais comuns, com respostas médicas diretas e honestas</p>
+  </div>
+</div>
+
+<div class="page">
+  <div class="chapter-subtitle">Perguntas Frequentes</div>
+  <h2 class="chapter-title">O que os pacientes mais querem saber</h2>
+  <div class="section-divider-line"></div>
+
+  <div style="display:flex;flex-direction:column;gap:0;">
+
+    <div style="padding:22px 0;border-bottom:1px solid rgba(0,0,0,0.08);">
+      <h4 style="font-family:'Montserrat',sans-serif;font-size:0.95rem;font-weight:700;color:var(--blue-med);margin-bottom:10px;">
+        O resultado fica artificial?
+      </h4>
+      <p class="body-text" style="margin:0;">
+        Não, desde que respeitada a sua anatomia base. O objetivo não é criar uma
+        caricatura — é otimizar o que você já tem. Após o período de integração completo,
+        o material torna-se imperceptível ao toque. O que se nota é apenas firmeza e
+        volume naturais que permeiam a anatomia como se sempre tivessem estado ali.
+      </p>
+    </div>
+
+    <div style="padding:22px 0;border-bottom:1px solid rgba(0,0,0,0.08);">
+      <h4 style="font-family:'Montserrat',sans-serif;font-size:0.95rem;font-weight:700;color:var(--blue-med);margin-bottom:10px;">
+        A parceira ou parceiro vai perceber que há material?
+      </h4>
+      <p class="body-text" style="margin:0;">
+        Após o período de integração, o material torna-se indistinguível ao toque.
+        O que será percebido é firmeza e volume aumentados de forma completamente
+        natural. Não há dureza, não há irregularidade — desde que o procedimento tenha
+        sido realizado por profissional treinado com material de qualidade.
+      </p>
+    </div>
+
+    <div style="padding:22px 0;border-bottom:1px solid rgba(0,0,0,0.08);">
+      <h4 style="font-family:'Montserrat',sans-serif;font-size:0.95rem;font-weight:700;color:var(--blue-med);margin-bottom:10px;">
+        Posso perder o resultado se emagrecer?
+      </h4>
+      <p class="body-text" style="margin:0;">
+        O material permanece, mas mudanças importantes de composição corporal podem
+        alterar a percepção visual. Por isso, o bioestímulo é fundamental para garantir
+        firmeza estrutural duradoura que seja independente de variações do peso.
+        Resultados ancorados em colágeno próprio são mais estáveis do que os
+        baseados apenas em volume de preenchimento.
+      </p>
+    </div>
+
+    <div style="padding:22px 0;border-bottom:1px solid rgba(0,0,0,0.08);">
+      <h4 style="font-family:'Montserrat',sans-serif;font-size:0.95rem;font-weight:700;color:var(--blue-med);margin-bottom:10px;">
+        Existe alguma idade limite para o procedimento?
+      </h4>
+      <p class="body-text" style="margin:0;">
+        Não. A indicação é sempre individual, nunca baseada em idade isolada.
+        Homens jovens podem buscar simetria e projeção; homens maduros, rejuvenescimento
+        e restauração do volume perdido. Em ambos os casos, o critério é médico —
+        anatomia, expectativas e indicação clínica.
+      </p>
+    </div>
+
+    <div style="padding:22px 0;border-bottom:1px solid rgba(0,0,0,0.08);">
+      <h4 style="font-family:'Montserrat',sans-serif;font-size:0.95rem;font-weight:700;color:var(--blue-med);margin-bottom:10px;">
+        Quanto tempo dura o resultado?
+      </h4>
+      <p class="body-text" style="margin:0;">
+        Com a combinação de AH de alta reticulação e bioestimuladores de colágeno,
+        é possível manter resultados visíveis de 12 a 24 meses. E parte do benefício
+        persiste além disso: o colágeno produzido pelo seu próprio organismo permanece
+        mesmo após a absorção do produto, elevando sua linha de base estrutural permanentemente.
+      </p>
+    </div>
+
+    <div style="padding:22px 0;border-bottom:1px solid rgba(0,0,0,0.08);">
+      <h4 style="font-family:'Montserrat',sans-serif;font-size:0.95rem;font-weight:700;color:var(--blue-med);margin-bottom:10px;">
+        O guia substitui uma consulta médica?
+      </h4>
+      <p class="body-text" style="margin:0;">
+        Não — e nunca vai substituir. Este guia foi criado para te dar informação de qualidade
+        e te preparar para tomar uma decisão consciente e segura. Mas qualquer procedimento
+        exige avaliação médica presencial e individual. O guia prepara você para essa conversa;
+        o médico é quem a conduz.
+      </p>
+    </div>
+
+    <div style="padding:22px 0;">
+      <h4 style="font-family:'Montserrat',sans-serif;font-size:0.95rem;font-weight:700;color:var(--blue-med);margin-bottom:10px;">
+        E se eu decidir não fazer nenhum procedimento?
+      </h4>
+      <p class="body-text" style="margin:0;">
+        Este guia foi desenvolvido igualmente para esse caminho. Entender que o processo
+        que você está vivendo é biológico, não moral — e que existe solução disponível
+        quando você estiver pronto para buscá-la — já é em si uma forma de transformação.
+        Informação de qualidade muda a forma como você se relaciona com o seu corpo,
+        independentemente de qualquer decisão clínica.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="page-num">15</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     BÔNUS 1
+══════════════════════════════════════ -->
+<div class="module-divider" id="bonus1" style="background:linear-gradient(160deg,#0a0a0a,#1a0a00);">
+  <div class="module-number" style="color:rgba(201,168,76,0.1);">B1</div>
+  <div class="module-title-block">
+    <div class="module-label">Bônus 01 · Exclusivo</div>
+    <h2>Esse procedimento é para mim?</h2>
+    <p>Checklist de autoavaliação antes de qualquer decisão</p>
+  </div>
+</div>
+
+<div class="page">
+  <div class="chapter-subtitle">Bônus 01 · Checklist de Autoavaliação</div>
+  <h2 class="chapter-title">Esse procedimento é para mim?</h2>
+  <div class="section-divider-line"></div>
+
+  <p class="body-text">
+    Responda honestamente cada item abaixo. Não há resposta certa ou errada —
+    há apenas clareza sobre onde você está e o que faz sentido para você.
+    Quanto mais respostas "sim", mais provável que a harmonização íntima
+    seja uma solução relevante para o seu momento.
+  </p>
+
+  <ul class="checklist">
+    <li>Eu me sinto incomodado com o volume aparente da região íntima, mesmo sem atividade sexual em curso.</li>
+    <li>Essa insatisfação afeta minha confiança em situações cotidianas — academia, praia, relacionamento íntimo, vestiário.</li>
+    <li>Tenho mais de 30 anos e percebi mudanças na firmeza ou no aspecto da região ao longo do tempo.</li>
+    <li>Já pesquisei sobre procedimentos mas não sabia em quem ou no quê confiar — e esse manual trouxe mais clareza.</li>
+    <li>Estou disposto a seguir um protocolo de recuperação de 15 dias após o procedimento.</li>
+    <li>Tenho condições de consultar um médico presencialmente para avaliação individual antes de qualquer decisão.</li>
+    <li>Busco um resultado natural — proporção e vigor — não uma transformação radical ou exagerada.</li>
+    <li>Entendo que o procedimento não substitui autoconhecimento e que minha expectativa está alinhada com o que a medicina pode entregar.</li>
+  </ul>
+
+  <div class="success-box">
+    <div style="font-size:1.4rem;flex-shrink:0;margin-top:2px;">📋</div>
+    <div>
+      <h4>Como interpretar suas respostas</h4>
+      <p>
+        4 ou mais "sim" indicam que uma consulta médica presencial para avaliação individual
+        é um próximo passo natural. O checklist não substitui essa avaliação — ele te ajuda
+        a chegar na consulta com clareza sobre o que você quer e por quê. Um médico sério
+        vai confirmar, ajustar ou redirecionar com base na sua anatomia real.
+      </p>
+    </div>
+  </div>
+
+  <div class="alert-box">
+    <div class="alert-icon">⚠️</div>
+    <div>
+      <h4>Quando o próximo passo pode ser diferente</h4>
+      <p>
+        Se suas respostas revelam que o desconforto é muito intenso, desproporcional ao que
+        você observa objetivamente, ou que nenhum resultado seria suficiente — converse com
+        um psicólogo antes do procedimento. Isso não é fraqueza. É inteligência emocional
+        aplicada a uma decisão de saúde. A medicina séria sabe quando agir e, principalmente,
+        quando não agir.
+      </p>
+    </div>
+  </div>
+
+  <div class="page-num">16</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     BÔNUS 2
+══════════════════════════════════════ -->
+<div class="module-divider" id="bonus2" style="background:linear-gradient(160deg,#0a0a0a,#001a0a);">
+  <div class="module-number" style="color:rgba(201,168,76,0.1);">B2</div>
+  <div class="module-title-block">
+    <div class="module-label">Bônus 02 · Exclusivo</div>
+    <h2>Como escolher o médico certo</h2>
+    <p>Os critérios inegociáveis — nenhum pode ser ignorado</p>
+  </div>
+</div>
+
+<div class="page">
+  <div class="chapter-subtitle">Bônus 02 · Checklist do Médico Certo</div>
+  <h2 class="chapter-title">Os critérios inegociáveis</h2>
+  <div class="section-divider-line"></div>
+
+  <p class="body-text">
+    Use esta lista antes de agendar qualquer procedimento. Cada item é inegociável.
+    Se algum deles não puder ser confirmado, adie a decisão até que seja.
+    A segurança do procedimento depende tão diretamente do profissional quanto
+    do material utilizado.
+  </p>
+
+  <ul class="checklist">
+    <li>O profissional é médico com CRM ativo e verificável no site do CFM em cfm.org.br? Verifique antes da consulta.</li>
+    <li>Ele tem treinamento específico em harmonização íntima masculina — não apenas em estética facial ou procedimentos gerais?</li>
+    <li>O material que será utilizado é AH ou bioestimulador absorvível, com marca, lote, validade e registro ANVISA apresentados antes da aplicação?</li>
+    <li>O procedimento será realizado com microcânulas na região íntima — não apenas com agulhas convencionais?</li>
+    <li>A clínica possui estrutura adequada: iluminação clínica, materiais estéreis, descarte correto de perfurocortantes e protocolo para intercorrências?</li>
+    <li>Houve consulta prévia detalhada — com anamnese completa, avaliação física e escuta honesta das suas expectativas — antes de qualquer indicação?</li>
+    <li>O médico foi transparente sobre riscos reais, limites do procedimento e o que é ou não clinicamente possível no seu caso?</li>
+    <li>O profissional tem disponibilidade para atendimento pós-procedimento e forneceu contato direto para situações de emergência?</li>
+  </ul>
+
+  <div class="dr-callout">
+    <div class="dr-callout-label">Sinal de Alerta — Dr. Rodrigo Eziliani</div>
+    <p>
+      "Se algum profissional pressionar por decisão imediata, não apresentar o material
+      que vai usar, prometer resultados irreais sem avaliação prévia, ou demonstrar
+      irritação diante das suas perguntas — saia. Sem culpa. Sem hesitação.
+      Um bom médico responde todas as suas dúvidas com calma e sem pressa. Isso não
+      é exigência excessiva — é o mínimo que você merece."
+    </p>
+    <div class="dr-callout-author">— Dr. Rodrigo M. Eziliani · CRM 112761/SP</div>
+  </div>
+
+  <div class="page-num">17</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     BÔNUS 3
+══════════════════════════════════════ -->
+<div class="module-divider" id="bonus3" style="background:linear-gradient(160deg,#0a0a0a,#1a001a);">
+  <div class="module-number" style="color:rgba(201,168,76,0.1);">B3</div>
+  <div class="module-title-block">
+    <div class="module-label">Bônus 03 · Exclusivo</div>
+    <h2>As perguntas certas para a consulta</h2>
+    <p>Chegue preparado — extraia o máximo da avaliação médica</p>
+  </div>
+</div>
+
+<div class="page">
+  <div class="chapter-subtitle">Bônus 03 · Guia da Consulta Ideal</div>
+  <h2 class="chapter-title">As perguntas que separam o bom do excelente</h2>
+  <div class="section-divider-line"></div>
+
+  <p class="body-text">
+    Um médico de excelência não se incomoda com perguntas — ele as encoraja. Use
+    este guia na sua consulta. Além de extrair informações cruciais, as perguntas
+    te mostrarão, pelas respostas, o nível real de preparo do profissional à sua frente.
+  </p>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--blue-med);margin:24px 0 16px;">
+    Sobre o procedimento
+  </h3>
+
+  <ul class="checklist">
+    <li>Qual exatamente é a técnica que você utiliza para essa região? Por que essa e não outra?</li>
+    <li>Qual material você indica para o meu caso específico? Por que esse e não outro?</li>
+    <li>Qual o volume estimado que você pensa em aplicar? Com base em quê chegou a esse número?</li>
+    <li>Você utiliza microcânula na região íntima? Por quê isso importa tecnicamente?</li>
+  </ul>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--blue-med);margin:24px 0 16px;">
+    Sobre o resultado
+  </h3>
+
+  <ul class="checklist">
+    <li>O que posso esperar de resultado imediato, e o que vem ao longo das semanas?</li>
+    <li>Como o resultado vai evoluir nos primeiros 30, 60 e 90 dias?</li>
+    <li>Qual a durabilidade esperada para o meu caso? Quando devo pensar em reforço?</li>
+    <li>Há algum fator na minha anatomia ou estilo de vida que possa afetar a durabilidade?</li>
+  </ul>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--blue-med);margin:24px 0 16px;">
+    Sobre segurança
+  </h3>
+
+  <ul class="checklist">
+    <li>Quais são os riscos mais comuns desse procedimento? E os mais raros, porém mais graves?</li>
+    <li>Se houver alguma intercorrência, qual é o protocolo exato de resolução?</li>
+    <li>Você tem Hialuronidase disponível na clínica e sabe aplicá-la nessa região?</li>
+  </ul>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--blue-med);margin:24px 0 16px;">
+    Sobre a recuperação
+  </h3>
+
+  <ul class="checklist">
+    <li>O que posso e não posso fazer nos primeiros 15 dias? Quero a lista completa.</li>
+    <li>Quando posso retomar atividade física intensa, trabalho e vida sexual?</li>
+    <li>Quais sinais devem me levar a entrar em contato com você após o procedimento?</li>
+    <li>Como posso te contatar em caso de urgência? Você tem disponibilidade pós-procedimento?</li>
+  </ul>
+
+  <div class="success-box">
+    <div style="font-size:1.4rem;flex-shrink:0;margin-top:2px;">💡</div>
+    <div>
+      <h4>A dica final do Dr. Rodrigo</h4>
+      <p>
+        Um bom médico vai responder todas essas perguntas com clareza e sem pressa.
+        Qualquer sinal de irritação, evasão ou resposta vaga é um sinal para reconsiderar.
+        Você não está sendo difícil — está sendo inteligente. E inteligência na hora de
+        escolher um profissional é a decisão mais importante de todo o processo.
+      </p>
+    </div>
+  </div>
+
+  <div class="page-num">18</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CONCLUSÃO
+══════════════════════════════════════ -->
+<div class="module-divider" id="conclusao" style="background:linear-gradient(160deg,#0a0a0a,#1a1200);text-align:center;justify-content:center;flex-direction:column;padding:80px 40px;">
+  <div class="module-label" style="text-align:center;margin-bottom:20px;">O Início da Sua Nova Jornada</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,4rem);font-weight:900;color:#fff;text-align:center;max-width:700px;margin:0 auto 20px;">
+    Seja bem-vindo ao <em style="font-style:italic;background:linear-gradient(90deg,#C9A84C,#E8C97A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">topo</em>
+  </h2>
+</div>
+
+<div class="page">
+  <div class="chapter-subtitle">Conclusão</div>
+  <h2 class="chapter-title">O início da sua nova jornada</h2>
+  <div class="section-divider-line"></div>
+
+  <p class="lead-text">
+    Você percorreu, ao longo destas páginas, um caminho que passa pela psicologia,
+    pela neurociência, pela anatomia e pela medicina estética avançada.
+  </p>
+
+  <p class="body-text">
+    Entendeu que sua busca por vigor e proporção não é um capricho — é um direito
+    de quem busca excelência em todos os pilares da vida. Entendeu que o desconforto
+    que você carregava tem nome, tem explicação biológica e tem solução médica
+    segura e comprovada.
+  </p>
+
+  <p class="body-text">
+    Entendeu que a medicina séria — aquela que age com critério, que sabe quando
+    indicar e quando não indicar, que respeita sua anatomia e suas expectativas —
+    existe e é o único caminho para um resultado que você vai orgulhar de ter escolhido.
+  </p>
+
+  <p class="body-text">
+    Não permita que tabus, desinformação ou medo de julgamento limitem seu potencial.
+    Você agora tem um mapa claro do terreno — a anatomia, os mecanismos, os materiais,
+    os critérios de segurança, os sinais de alerta e as perguntas certas. Você não é mais
+    um homem navegando no escuro.
+  </p>
+
+  <div class="dr-callout">
+    <div class="dr-callout-label">Palavra Final · Dr. Rodrigo Eziliani</div>
+    <p>
+      "Como médico, minha maior satisfação não está no procedimento em si — está no
+      momento em que um homem resgata sua segurança e projeta isso para o mundo.
+      A harmonização íntima é a ferramenta. A autoconfiança é o resultado real.
+      O próximo passo é ação. Procure um especialista de confiança, questione, exija
+      critério, técnica e segurança. Você merece o melhor — e agora sabe exatamente
+      como reconhecê-lo."
+    </p>
+    <div class="dr-callout-author">— Dr. Rodrigo M. Eziliani · CRM 112761/SP · RQE 90783</div>
+  </div>
+
+  <div style="text-align:center;margin-top:50px;padding:40px;background:linear-gradient(135deg,#0a0a0a,#1a1200);border-radius:16px;border:1px solid rgba(201,168,76,0.2);">
+    <p style="font-family:'Playfair Display',serif;font-size:2rem;color:#fff;font-weight:700;font-style:italic;margin-bottom:16px;">
+      Seja Alpha.
+    </p>
+    <div style="width:80px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));margin:0 auto 20px;border-radius:2px;"></div>
+    <p style="font-family:'Montserrat',sans-serif;font-size:0.9rem;color:var(--text-muted);">
+      Dr. Rodrigo M. Eziliani · CRM 112761/SP · RQE 90783
+    </p>
+  </div>
+
+  <div class="page-num">19</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CRÉDITOS E CONTATO
+══════════════════════════════════════ -->
+<div class="legal-page">
+  <h3>Créditos e Contato Direto</h3>
+  <p>
+    <strong style="color:var(--text-dark);">Manual da Confiança Íntima Masculina</strong> —
+    Guia Médico da Estética Íntima Masculina
+  </p>
+  <p style="margin-top:12px;">
+    <strong>Autor:</strong> Dr. Rodrigo M. Eziliani<br>
+    <strong>CRM:</strong> 112761/SP · <strong>RQE:</strong> 90783<br>
+    <strong>Especialidades:</strong> Ortopedia e Traumatologia · Harmonização Íntima Masculina Avançada ·
+    Medicina do Trabalho · Medicina Legal · Geriatria · Dermatologia<br>
+    <strong>Staff da Residência Médica em Ortopedia:</strong> Guarujá-SP
+  </p>
+  <p style="margin-top:16px;">
+    <strong>WhatsApp:</strong> +55 13 99728-6554<br>
+    <strong>Instagram:</strong> @rodrigoeziliani
+  </p>
+  <p style="margin-top:20px;font-style:italic;">
+    Este material tem caráter estritamente educativo e informativo. O conteúdo baseia-se
+    na literatura médica atual e na experiência clínica do autor. A leitura deste material
+    não substitui, em hipótese alguma, a consulta médica presencial, o diagnóstico
+    profissional ou o tratamento especializado. Todo procedimento médico invasivo deve
+    ser precedido de exames e avaliação individual. O autor não se responsabiliza pelo
+    uso indevido das informações aqui contidas.
+  </p>
+  <p style="margin-top:12px;">© 2025 Dr. Rodrigo M. Eziliani · AlphaPro Digital · Todos os direitos reservados.</p>
+</div>
+
+<!-- ══════════════════════════════════════
+     SUMÁRIO INTERATIVO FINAL
+══════════════════════════════════════ -->
+<div class="toc" id="sumario">
+  <div class="toc-header">
+    <h2>Sumário Completo</h2>
+    <p>Navegue diretamente para qualquer módulo</p>
+  </div>
+  <div class="toc-body">
+
+    <a href="#modulo01" class="toc-item">
+      <span class="toc-module-label">Módulo 01</span>
+      <span class="toc-item-title">O Despertar</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Pág. 1</span>
+    </a>
+
+    <a href="#modulo02" class="toc-item">
+      <span class="toc-module-label">Módulo 02</span>
+      <span class="toc-item-title">Autoestima e Performance</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Pág. 3</span>
+    </a>
+
+    <a href="#modulo03" class="toc-item">
+      <span class="toc-module-label">Módulo 03</span>
+      <span class="toc-item-title">Seu Corpo por Dentro</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Pág. 5</span>
+    </a>
+
+    <a href="#modulo04" class="toc-item">
+      <span class="toc-module-label">Módulo 04</span>
+      <span class="toc-item-title">Ácido Hialurônico</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Pág. 7</span>
+    </a>
+
+    <a href="#modulo05" class="toc-item">
+      <span class="toc-module-label">Módulo 05</span>
+      <span class="toc-item-title">Bioestimuladores</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Pág. 9</span>
+    </a>
+
+    <a href="#modulo06" class="toc-item">
+      <span class="toc-module-label">Módulo 06</span>
+      <span class="toc-item-title">Segurança Máxima</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Pág. 10</span>
+    </a>
+
+    <a href="#modulo07" class="toc-item">
+      <span class="toc-module-label">Módulo 07</span>
+      <span class="toc-item-title">Recuperação Alpha</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Pág. 11</span>
+    </a>
+
+    <a href="#modulo08" class="toc-item">
+      <span class="toc-module-label">Módulo 08</span>
+      <span class="toc-item-title">Manutenção</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Pág. 13</span>
+    </a>
+
+    <a href="#faq" class="toc-item">
+      <span class="toc-module-label">FAQ</span>
+      <span class="toc-item-title">Perguntas Frequentes</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Pág. 15</span>
+    </a>
+
+    <a href="#bonus1" class="toc-item">
+      <span class="toc-module-label">Bônus 01</span>
+      <span class="toc-item-title">Esse procedimento é para mim?</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Pág. 16</span>
+    </a>
+
+    <a href="#bonus2" class="toc-item">
+      <span class="toc-module-label">Bônus 02</span>
+      <span class="toc-item-title">Como escolher o médico certo</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Pág. 17</span>
+    </a>
+
+    <a href="#bonus3" class="toc-item">
+      <span class="toc-module-label">Bônus 03</span>
+      <span class="toc-item-title">As perguntas certas para a consulta</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Pág. 18</span>
+    </a>
+
+    <a href="#conclusao" class="toc-item">
+      <span class="toc-module-label">Conclusão</span>
+      <span class="toc-item-title">O início da sua nova jornada</span>
+      <span class="toc-dots"></span>
+      <span class="toc-item-sub">Pág. 19</span>
+    </a>
+
+  </div>
+</div>
+
+</body>
+</html
+><!-- ══════════════════════════════════════
